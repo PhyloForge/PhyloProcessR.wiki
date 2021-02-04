@@ -9,13 +9,13 @@ This is the "File_rename.csv" file, which has only two columns: File and Sample.
 
 The "File" column: the unique string that is part of the file name for the two read pairs, while excluding read information. Example:
 
-> ``Spinomantis_elegans_CRH111_AX1212_L001_R1.fastq.gz``
+> ``CRH111_AX1212_L001_R1.fastq.gz``
 
-> ``Spinomantis_elegans_CRH111_AX1212_L001_R2.fastq.gz``
+> ``CRH111_AX1212_L001_R2.fastq.gz``
 
 Are the two sets of reads for a given sample. Your "File" column value would then be:
 
-> ``Spinomantis_elegans_CRH111``(or Spinomantis_elegans_CRH111_AX1212; both will work)
+> ``CRH111``
 
 
 The "Sample" column: What you would like your sample name to be. This will be used up to alignments and trees. Ensure that your samples all have unique names and are not contained within each other (e.g. Genus_species_0, Genus_species_01). Also exclude special characters and replace spaces with underscores. Hyphens are also ok. 
@@ -29,30 +29,10 @@ All put together:
 
 File | Sample
 ------|:--------:|
-Spinomantis_elegans_CRH111 | Spinomantis_elegans_CRH111
-Aglyptodactylus_securifer_CRH1644 | Aglyptodactylus_securifer_CRH1644
-Boophis_burgeri_CRH0481 | Boophis_burgeri_CRH0481
-Mantidactylus_femoralis_CRH2340 | Mantidactylus_femoralis_CRH2340
-
-Note that the columns will not be the same if the sample name is not contained in your file name. This may look like: 
-
-> ``CRH111_AX1212_L001_R1.fastq.gz``
-
-> ``CRH111_AX1212_L001_R1.fastq.gz``
-
-
-
-File | Sample
-------|:--------:|
-CRH111_AX1212 | Spinomantis_elegans_CRH111
-CRH1644_AX1212 | Aglyptodactylus_securifer_CRH1644
-CRH0481_AX1212 | Boophis_burgeri_CRH0481
-CRH2340_AX1212 | Mantidactylus_femoralis_CRH2340
-
-
-## Raw data input 
-
-Finally, before running the FrogCap pipeline scripts, the input files must be organized in a specific way. First, create a directory and name it after the project name. Second, put the newly created "File_rename.csv", the downloaded and unzipped folder of "FrogCap_Files", and finally the demultiplexed raw reads in a folder named "raw_data". An example of the file structure is shown below.
+CRH111 | Spinomantis_elegans_CRH111
+CRH1644 | Aglyptodactylus_securifer_CRH1644
+CRH0481 | Boophis_burgeri_CRH0481
+CRH2340 | Mantidactylus_femoralis_CRH2340
 
 
 ```
