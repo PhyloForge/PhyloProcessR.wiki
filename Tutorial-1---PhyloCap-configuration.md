@@ -75,15 +75,16 @@ The beginning directory structure should be:
 Where raw-reads can be located anywhere. If the file_rename.csv file is used, then the following will be generated: 
 
      /Project_Name
-      ├── /organized-reads
-      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
-      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
-      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
-      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+      ├── /processed-reads
+      ├─────  /organized-reads
+      │          ├── Spinomantis_elegans_CRH111_R1.fastq.gz
+      │          ├── Spinomantis_elegans_CRH111_R2.fastq.gz
+      │          ├── Boophis_burgeri_CRH0481_R1.fastq.gz
+      │          ├── Boophis_burgeri_CRH0481_R2.fastq.gz
+      │          ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
+      │          ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
+      │          ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
+      │          └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
       ├── target_markers.fa
       ├── file_rename.csv
       ├── decontamination_files.txt
