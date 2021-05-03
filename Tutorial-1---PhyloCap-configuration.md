@@ -54,24 +54,16 @@ Each Lane or set of reads pairs are processed separately for the entire pipeline
 
 ## Create decontamination file 
 
-
+If used, the decontamination function will remove any read pairs that match to a database of possible contaminants from bacteria, parasites, human, and other common organisms found at sequencing facilities. A spreadsheet of reference genomes is provided "decontamination-genomes.csv" in the "setup-configuration_files" folder, and can be edited by including the organism and the GenBank accession number. PhyloCap will automatically download these genomes from GenBank and create a reference directory for them. 
 
 
 ## Directory structure
 
-
+The beginning directory structure should be: 
 
 ```
      /Project_Name
-      ├── /raw_data
-      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
-      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
-      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
-      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+      ├── target_markers.fa
       ├── file_rename.csv
       ├── decontamination_files.txt
       └── configuration-file.txt
@@ -80,62 +72,59 @@ Each Lane or set of reads pairs are processed separately for the entire pipeline
 
 ```
 
+Where raw-reads can be located anywhere. If the file_rename.csv file is used, then the following will be generated: 
+
+     /Project_Name
+      ├── /organized-reads
+      │   ├── Spinomantis_elegans_CRH111_R1.fastq.gz
+      │   ├── Spinomantis_elegans_CRH111_R2.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R1.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_R2.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R1.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
+      │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
+      │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
+      ├── target_markers.fa
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
 
 
+After the reads are organized, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
 
+     /Project_Name
+      ├── /organized-reads
+      │   ├── Spinomantis_elegans_CRH111_L001_READ1.fastq.gz
+      │   ├── Spinomantis_elegans_CRH111_L001_READ2.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_L001_READ1.fastq.gz
+      │   ├── Boophis_burgeri_CRH0481_L001_READ2.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_L001_READ1.fastq.gz
+      │   ├── Aglyptodactylus_securifer_CRH1644_L001_READ2.fastq.gz
+      │   ├── Mantidactylus_femoralis_CRH2340_L001_READ1.fastq.gz
+      │   └── Mantidactylus_femoralis_CRH2340_L001_READ2.fastq.gz
+      ├── /processed-reads
+      │   ├── adaptor-removed-reads
+      │   ├── decontaminated-reads
+      │   ├── pe-merged-reads
+      │   └── spades-assembly
+      ├── target_markers.fa
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
 
-The directories contains reads filtered differently for different types of analyses:
+After assembly, PhyloCap will create a "data-analysis" directory that contains the draft assemblies. The "data-analysis" folder will be the main products of the pipeline that include the raw assembled contigs ("draft-assemblies"), consensus assemblies ("consensus-assemblies"), iupac SNP called assembled ("iupac-assemblies") and haplocontig assemblies ("haplo-assemblies"). 
 
-* assembly-reads: these reads are for SPades to assemble. They have been cleaned, filtered, and merged. 
+     /Project_Name
+      ├── /organized-reads
+      ├── /processed-reads
+      │   ├── adaptor-removed-reads
+      │   ├── decontaminated-reads
+      │   ├── pe-merged-reads
+      │   └── spades-assembly
+      ├── /data-analysis
+      │   └── draft-assemblies
+      ├── target_markers.fa
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
 
-* cleaned-reads-snp: these reads are for downstream SNP calling analyses. They have only been cleaned. 
-
-* raw-reads-symlink: these are symlinks (i.e. shortcuts) to your raw reads and don't use up much space. 
-
-* QC-files: Summary files from processing steps, and other summary statistics will be placed here. 
-
-
-## Assemble the processed reads [R script 02_Assemble_Spades.R]
-
-After cleaning and filtering from the previous step, the second script will assemble the cleaned reads. The name of the script that will be used is "02_Assemble_Spades.R". Open this script in any text or R editor to edit the run parameters. 
-
-
-
-
-
-# Assembly
-
-This script can take up to 10 hours a sample, but averages around 2-3 (using the threads and memory from above). Its also possible to run multiple instances of the script on a subset of the samples to speed things along. When completed, it should create three new files and one new directory, as shown here:
-
-
-```
-
-     /Sample_Name_ID
-      ├── /reports
-      │   ├── assembly-reads_stats.csv *** NEW
-      │   ├── read_merging_stats.csv
-      │   ├── cleaned-reads-snp_stats.csv
-      │   ├── Adapter_trimming_fastp.html
-      │   └── Adapter_trimming_fastp.json
-      ├── /assembled-contigs *** NEW
-      │   ├── Sample_name_ID_contigs.fa *** NEW
-      │   └── Sample_name_ID_dipcontigs.fa *** NEW
-      ├── /assembly-reads
-      │   ├── Sample_name_ID_READ1.fastq.gz
-      │   ├── Sample_name_ID_READ2.fastq.gz
-      │   └── Sample_name_ID_singletons.fastq.gz
-      ├── /cleaned-reads-snp
-      │   ├── Sample_name_ID_READ1.fastq.gz
-      │   └── Sample_name_ID_READ2.fastq.gz
-      └── /raw-reads-symlink
-          ├── Sample_name_ID_READ1.fastq.gz
-          └── Sample_name_ID_READ2.fastq.gz
-
-*/ denotes directory
-
-```
-
-The Assembly run generated a statistics file in the "reports" folder and a new folder "assembled-contigs". This folder has two new files: the "_contigs.fa" file are the Spades assembled contigs while the "_dipcontigs.fa" file are the regular contigs where contigs from the same haplotype are merged together to create a "haplocontig". 
-
-
-These two scripts can be run on any number of samples in any combination. However, when done with Tutorial 1, you will need to select your definitive sample set for alignment for Tutorial 2. 
