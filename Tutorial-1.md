@@ -52,6 +52,15 @@ CRH111_LIB03 | Spinomantis_elegans_CRH111
 Each Lane or set of reads pairs are processed separately for the entire pipeline and are only combined at the end for de novo assembly. 
 
 
+## Create decontamination file 
+
+
+
+
+## Directory structure
+
+
+
 ```
      /Project_Name
       ├── /raw_data
@@ -63,93 +72,17 @@ Each Lane or set of reads pairs are processed separately for the entire pipeline
       │   ├── Aglyptodactylus_securifer_CRH1644_R2.fastq.gz
       │   ├── Mantidactylus_femoralis_CRH2340_R1.fastq.gz
       │   └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
-      ├── File_rename.csv
-      └── /FrogCap_Files
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
 
 */ denotes directory
 
 ```
 
 
-## Preprocess the Reads [R script 01_Pre_Process_Reads.R]
-
-The first script that will be used is "01_Pre_Process_Reads.R". Open this script in any text or R editor to edit the run parameters. 
-
-```
-
-##########################################################################################################
-#Parameter setups. Only edit values here. 
-##########################################################################################################
-
-#Cluster
-work.dir<-"/home/Project_Name"
-raw.dir<-"/home/Project_Name/raw_reads"
-decontam.path<-"/home/Project_Name/FrogCap_Files/Contamination_Genomes" #folder of contaminants I gave
-
-#Various settings of choice
-#Sample file
-# "File" column for you file name
-# "Sample" column should correspond to the file name for each samples set of reads e.g. "CRH01"
-sample.file<-"File_rename.csv" #two column file with "File" and "Sample"
-out.dir<-"Processed_Samples" #I would keep this name. 
-threads<-10 #number of threads, 8-10 is a recommended amount
-mem<-"80g" #need the "g' character here
-
-```
-
-This section is the only section that needs editing. Namely, the directories should be the full path to make things go smoother. Also note the threads and memory that can be adjusted. 
 
 
-When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
-
-```
-
-> Rscript 01_Pre_Process_Reads.R
-
-```
-
-This script takes about a 30-45 minutes a sample using the threads and memory from above. When completed, it should create several types of new files and directories, as shown here:
-
-```
-     /Project_Name
-      ├── /raw_data
-      ├── File_rename.csv
-      ├── /FrogCap_Files
-      └── /Processed_Samples
-          ├── /Spinomantis_elegans_CRH111
-          ├── /Boophis_burgeri_CRH0481
-          ├── /Aglyptodactylus_securifer_CRH1644
-          └── /Mantidactylus_femoralis_CRH2340
-
-*/ denotes directory
-
-```
-
-Inside the Processed_Samples directory is a directory for every sample. In each of these sample directory are the processed reads and each sample should have the following files: 
-
-
-```
-
-     /Sample_Name_ID
-      ├── /reports
-      │   ├── read_merging_stats.csv
-      │   ├── cleaned-reads-snp_stats.csv
-      │   ├── Adapter_trimming_fastp.html
-      │   └── Adapter_trimming_fastp.json
-      ├── /assembly-reads
-      │   ├── Sample_name_ID_READ1.fastq.gz
-      │   ├── Sample_name_ID_READ2.fastq.gz
-      │   └── Sample_name_ID_singletons.fastq.gz
-      ├── /cleaned-reads-snp
-      │   ├── Sample_name_ID_READ1.fastq.gz
-      │   └── Sample_name_ID_READ2.fastq.gz
-      └── /raw-reads-symlink
-          ├── Sample_name_ID_READ1.fastq.gz
-          └── Sample_name_ID_READ2.fastq.gz
-
-*/ denotes directory
-
-```
 
 The directories contains reads filtered differently for different types of analyses:
 
@@ -167,40 +100,10 @@ The directories contains reads filtered differently for different types of analy
 After cleaning and filtering from the previous step, the second script will assemble the cleaned reads. The name of the script that will be used is "02_Assemble_Spades.R". Open this script in any text or R editor to edit the run parameters. 
 
 
-```
-
-##########################################################################################################
-#Parameter setups. Only edit values here. 
-##########################################################################################################
-
-#Set up parameters
-threads<-"8"
-mem<-"80"
-
-#Directory where the "Processed_Samples" Folder is located
-work.dir<-"/home/Project_Name"
-
-######################## Probably shouldn't change these 
-#Choose which directory to use for assembly:
-#aseembly-reads = recommended assembly reads directory (default)
-#cleaned-reads-snp = if the assembly_reads are too aggressively filtered. 
-read.dir<-"assembly-reads"
-out.dir<-"Assembled_Contigs"
-in.dir<-"Processed_Samples"
-clean<-"True" #Deletes intermediate files, recommended
-
-```
-
-In the "Probably shouldn't change these" section, changing the assembly directory from the "assembly-reads" to the "cleaned-reads-snp" can help in situations where the "assembly-reads" give poor results. This can happen when the raw data is low depth of coverage and quality. The other folders are existing directory names if they have been changed from the defaults. "Clean" will remove intermediate assembly files, only change if you need a specific output file. 
 
 
-When finished editing, run the script using the "Rscript" terminal command which installs alongside R. This can be done manually in the terminal window or added as the command in a cluster file. 
 
-```
-
-> Rscript 02_Assemble_Spades.R
-
-```
+# Assembly
 
 This script can take up to 10 hours a sample, but averages around 2-3 (using the threads and memory from above). Its also possible to run multiple instances of the script on a subset of the samples to speed things along. When completed, it should create three new files and one new directory, as shown here:
 
