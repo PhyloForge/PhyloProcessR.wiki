@@ -33,7 +33,7 @@ If "organize.reads" is set to TRUE in the configuration file, and the file_renam
 ```
      /Project_Name
       ├── /processed-reads
-      ├─────  /organized-reads
+      ├───── /organized-reads
       │          ├── Spinomantis_elegans_CRH111_R1.fastq.gz
       │          ├── Spinomantis_elegans_CRH111_R2.fastq.gz
       │          ├── Boophis_burgeri_CRH0481_R1.fastq.gz
@@ -48,11 +48,24 @@ If "organize.reads" is set to TRUE in the configuration file, and the file_renam
       └── configuration-file.txt
 ```
 
-
-After the reads are organized, PhyloCap will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
+Next, if the decontamination function is used, PhyloCap will download the relevant contaminations to the "contaminant-references" folder in the main directory. 
 
 ```
      /Project_Name
+      ├── /contaminant-references
+      ├── /processed-reads
+      ├───── /organized-reads
+      ├── target_markers.fa
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
+```
+
+After the reads are organized and decontamination genomes are downloaded, PhyloCap will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
+
+```
+     /Project_Name
+      ├── /contaminant-references
       ├── /processed-reads
       │   ├── /organized-reads
       │   ├── /adaptor-removed-reads
@@ -70,6 +83,7 @@ After assembly, PhyloCap will create a "data-analysis" directory that contains t
 
 ```
      /Project_Name
+      ├── /contaminant-references
       ├── /processed-reads
       │   ├── /organized-reads
       │   ├── /adaptor-removed-reads
@@ -89,6 +103,7 @@ The final steps of the pipeline will match your sequence capture targets to your
 
 ```
      /Project_Name
+      ├── /contaminant-references
       ├── /processed-reads
       ├── /data-analysis
       │   ├── /matched-targets
