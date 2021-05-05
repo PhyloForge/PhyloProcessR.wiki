@@ -51,9 +51,9 @@ The R packages and outside programs can be installed manually. The easiest and q
 1. Create new environment:
 
 ```
-conda create phylocap
+conda create PhyloCap
 
-conda activate phylocap
+conda activate PhyloCap
 ```
 
 
