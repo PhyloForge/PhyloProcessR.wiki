@@ -1,4 +1,4 @@
-RUn run
+After PhyloCap and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions) or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
 
 
 After the reads are organized, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
