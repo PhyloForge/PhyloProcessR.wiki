@@ -23,14 +23,12 @@ Rscript Run_PhyloCap_Pipeline.R
 
 Alternatively, you can open "Run_PhyloCap_Pipeline.R" and run the R script function-by-function in your favorite R IDE (e.g. stock R, RStudio). 
 
+3) Snake make pipeline with job management coming soon. 
 
 
+4) The results you should expect are as follows: 
 
-
-
-If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, then the following will be generated in the first step of the pipeline: 
-
-After the reads are organized, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
+If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. The following will be generated in the first step of the pipeline: 
 
 ```
      /Project_Name
@@ -51,25 +49,16 @@ After the reads are organized, PhyloCap will create the "processed-reads" direct
 ```
 
 
-
-After the reads are organized, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
+After the reads are organized, PhyloCap will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
 
 ```
      /Project_Name
-      ├── /organized-reads
-      │   ├── Spinomantis_elegans_CRH111_L001_READ1.fastq.gz
-      │   ├── Spinomantis_elegans_CRH111_L001_READ2.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_L001_READ1.fastq.gz
-      │   ├── Boophis_burgeri_CRH0481_L001_READ2.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_L001_READ1.fastq.gz
-      │   ├── Aglyptodactylus_securifer_CRH1644_L001_READ2.fastq.gz
-      │   ├── Mantidactylus_femoralis_CRH2340_L001_READ1.fastq.gz
-      │   └── Mantidactylus_femoralis_CRH2340_L001_READ2.fastq.gz
       ├── /processed-reads
-      │   ├── adaptor-removed-reads
-      │   ├── decontaminated-reads
-      │   ├── pe-merged-reads
-      │   └── spades-assembly
+      │   ├── /organized-reads
+      │   ├── /adaptor-removed-reads
+      │   ├── /decontaminated-reads
+      │   ├── /pe-merged-reads
+      │   └── /spades-assembly
       ├── target_markers.fa
       ├── file_rename.csv
       ├── decontamination_files.txt
@@ -81,14 +70,32 @@ After assembly, PhyloCap will create a "data-analysis" directory that contains t
 
 ```
      /Project_Name
-      ├── /organized-reads
       ├── /processed-reads
-      │   ├── adaptor-removed-reads
-      │   ├── decontaminated-reads
-      │   ├── pe-merged-reads
-      │   └── spades-assembly
+      │   ├── /organized-reads
+      │   ├── /adaptor-removed-reads
+      │   ├── /decontaminated-reads
+      │   ├── /pe-merged-reads
+      │   └── /spades-assembly
       ├── /data-analysis
-      │   └── draft-assemblies
+      │   └── /draft-assemblies
+      ├── target_markers.fa
+      ├── file_rename.csv
+      ├── decontamination_files.txt
+      └── configuration-file.txt
+```
+
+The final steps of the pipeline will match your sequence capture targets to your chosen directory of assembled contigs. With the matched targets, PhyloCap will align and trim alignments of the targets and finally run gene trees. The directory structure should have the following:
+
+
+```
+     /Project_Name
+      ├── /processed-reads
+      ├── /data-analysis
+      │   ├── /matched-targets
+      │   ├── /alignments
+      │   ├── /trimmed-alignments
+      │   ├── /gene-trees
+      │   └── /concatenation-trees
       ├── target_markers.fa
       ├── file_rename.csv
       ├── decontamination_files.txt
