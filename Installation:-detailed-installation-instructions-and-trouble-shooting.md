@@ -75,6 +75,21 @@ conda install -c conda-forge r-base=3.5 r-devtools r-ape r-stringr r-data.table 
 conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.1.0 gatk4 trimal iqtree
 ```
 
-All the functions for PhyloCap should be ready to go! 
+PhyloCap should be ready to go, see the main tutorial to continue! 
 
-< coming soon a function to test if they can found >
+
+# Troubleshooting 
+
+Problem 1. You are on a cluster and anaconda is throwing errors regarding write permissions (the "NotWriteableError"). 
+
+Here’s the fix:
+
+1. Log into your cluster 
+2. module load anaconda (don’t install PhyloCap yet)
+3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
+4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go instead of a temp folder you cannot write to:
+
+pkgs_dirs:
+  - $WORK/conda/pkgs
+
+Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. 
