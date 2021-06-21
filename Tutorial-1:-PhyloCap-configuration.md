@@ -19,7 +19,8 @@ The most important parameters to set in the configuration file are the files pat
 work.dir = "/project/directory"
 #The file rename (File, Sample columns) for organizing reads. Set to NULL if not needed
 file.rename = "/project/directory/file_rename.csv"
-#The file for the contaminant genomes (Genome, Accession columns); use NULL if download.contaminant.genomes = F
+#The file for the contaminant genomes (Genome, Accession columns); 
+#use NULL if download.contaminant.genomes = F
 contaminant.genome.list = "/project/directory/decontamination_database.csv"
 #The sequence capture target marker file for extraction from contigs
 target.file = "/project/directory/Ranoidea_All-Markers_Apr21-2019.fa"
@@ -29,7 +30,6 @@ read.dir = "/project/directory/raw-reads/"
 dataset.name = "dataset-name"
 #The name for the processed reads folder
 processed.reads = "processed-reads"
-
 
 ```
 
