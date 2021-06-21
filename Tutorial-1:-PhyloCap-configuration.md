@@ -5,8 +5,33 @@ This tutorial will guide you through the processing of your raw data into assemb
 
 The configuration file is quite simple for PhyloCap to function properly, where the following settings can be modified and customized to run the entire pipeline in a single command. An example file is included in the setup-configuration_files from the main branch ("configuration-file.txt"), and can be edited to your projects specifications. 
 
-INSERT PARAMETERS
+An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
 
+
+The most important parameters to set in the configuration file are the files paths and directories in the first block. 
+
+```r
+
+#Directories and input files
+#########################
+# *** Full paths should be used whenever possible
+#The main working directory
+work.dir = "/project/directory"
+#The file rename (File, Sample columns) for organizing reads. Set to NULL if not needed
+file.rename = "/project/directory/file_rename.csv"
+#The file for the contaminant genomes (Genome, Accession columns); use NULL if download.contaminant.genomes = F
+contaminant.genome.list = "/project/directory/decontamination_database.csv"
+#The sequence capture target marker file for extraction from contigs
+target.file = "/project/directory/Ranoidea_All-Markers_Apr21-2019.fa"
+#The input raw read directory
+read.dir = "/project/directory/raw-reads/"
+#The name for the dataset
+dataset.name = "dataset-name"
+#The name for the processed reads folder
+processed.reads = "processed-reads"
+
+
+```
 
 
 ## Create renaming file 
