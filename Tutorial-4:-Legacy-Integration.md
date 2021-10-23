@@ -1,4 +1,39 @@
-Legacy integration coming soon
+Tutorial 4: Legacy integration
 
+This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 samples from a genus and there is data available for the gene RAG1 for 60 on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
 
-1) Make sure the names in the legacy alignment match the names in the sequence capture alignment, if you wish for the samples to be combined. If they have different names they will be treated as different samples. 
+What is needed to get started: 
+
+1) Run the pipeline workflow-1 and workflow-2 to obtain alignments for your sequence capture dataset. You will want to use the "untrimmed_all-markers" folder as trimming may have modified the alignment too much. You can trim again also. 
+
+2) If you want to integrate mitochondrial data with the mitochondrial by-catch from your sequence capture raw reads, please run the MitoCap pipeline first on your sequence capture samples. MitoCap available here: https://github.com/chutter/MitoCap
+
+3) Obtain your GenBank data for the same loci/samples you have in your sequence capture dataset. Optionally, you can also include alignments for markers not in your sequence capture set of markers by setting the "include.uncaptured.legacy" option to TRUE. 
+
+4) Make sure the names in the legacy alignment match the names in the sequence capture alignment, if you wish for the samples to be combined. If they have different names they will be treated as different samples. It is important to include the same samples/species if available in case the marker was not successfully captured for the sequence capture sample. The function will combine sequences from the same sample (or species) if desired also. 
+
+5) Finally, place your legacy marker data in a directory named informatively placed in your "alignments" folder, which should contain the "untrimmed_all-markers" folder or whichever alignments you are using. The alignments can be saved as either fasta or phylip, and they do not need to be aligned. 
+
+Everything is now ready to run the function, which you can do as follows: 
+
+```r
+
+integrateLegacy(alignment.directory = NULL,
+                alignment.format = "phylip",
+                output.directory = NULL,
+                output.format = "phylip",
+                legacy.directory = NULL,
+                legacy.format = "phylip",
+                target.markers = NULL,
+                combine.same.sample = TRUE,
+                include.uncaptured.legacy = FALSE,
+                trim.to.legacy = FALSE,
+                threads = 1,
+                memory = 1,
+                overwrite = FALSE,
+                quiet = FALSE,
+                mafft.path = NULL,
+                blast.path = NULL) 
+
+```
+
