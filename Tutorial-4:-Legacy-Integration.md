@@ -1,5 +1,3 @@
-Tutorial 4: Legacy integration
-
 This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 samples from a genus and there is data available for the gene RAG1 for 60 on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
 
 What is needed to get started: 
