@@ -35,3 +35,31 @@ integrateLegacy(alignment.directory = NULL,
 
 ```
 
+Where the parameters for the function are: 
+
+```
+alignment.directory: directory of your sequence capture alignments 
+alignment.format: "phylip" or "fasta"
+output.directory: output directory name for your final alignments that include all sequence capture and legacy data
+output.format: "phylip" or "fasta"
+legacy.directory: directory of your legacy/GenBank alignments 
+legacy.format: "phylip"
+target.markers: path to the target marker file used for sequence capture. Not the probe file. 
+combine.same.sample: TRUE to combine samples with the same name present in both sequence capture and legacy datasets
+include.uncaptured.legacy = TRUE to include legacy alignments that have no sequence capture data (default: FALSE)
+include.all.together = TRUE to combine the new legacy+sequence capture alignments with the sequence capture only alignments (default: FALSE)
+trim.to.legacy = TRUE to trim alignments to the legacy sequence length (default: FALSE)
+threads = number of threads
+memory = amount of memory in GigaBytes
+overwrite = TRUE to overwrite output directories
+quiet = TRUE to display verbose output
+mafft.path = path to mafft
+blast.path = path to blast
+
+```
+
+The default output is one directory named "output.directory"-only, which is your chosen output directory with only the legacy markers. IF you set "include.all.together" as TRUE, then you will have a directory named "output.directory"-all, which will contain all the legacy alignments and the sequence capture alignments, replacing the old sequence capture alignments without the added taxa. 
+
+And with that, everything should be ready for downstream trimming and analyses! 
+
+
