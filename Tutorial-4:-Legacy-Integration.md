@@ -1,8 +1,8 @@
-This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 samples from a genus and there is data available for the gene RAG1 for 60 on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
+This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 species from a genus and there is data available for the gene RAG1 for 60 species on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
 
 What is needed to get started: 
 
-1) Run the pipeline workflow-1 and workflow-2 to obtain alignments for your sequence capture dataset. You will want to use the "untrimmed_all-markers" folder as trimming may have modified the alignment too much. You can trim again also. 
+1) Run the pipeline workflow-1 and workflow-2 to obtain alignments for your sequence capture dataset. You will want to use the "untrimmed_all-markers" folder as trimming may have modified the alignment too much. You can trim again after. Alternatively, if you have not processed your data with PhyloCap, any set of alignments from other pipelines will work. 
 
 2) If you want to integrate mitochondrial data with the mitochondrial by-catch from your sequence capture raw reads, please run the MitoCap pipeline first on your sequence capture samples. MitoCap available here: https://github.com/chutter/MitoCap
 
@@ -25,7 +25,7 @@ integrateLegacy(alignment.directory = NULL,
                 target.markers = NULL,
                 combine.same.sample = TRUE,
                 include.uncaptured.legacy = FALSE,
-                trim.to.legacy = FALSE,
+                include.all.together = FALSE,
                 threads = 1,
                 memory = 1,
                 overwrite = FALSE,
@@ -48,7 +48,6 @@ target.markers: path to the target marker file used for sequence capture. Not th
 combine.same.sample: TRUE to combine samples with the same name present in both sequence capture and legacy datasets
 include.uncaptured.legacy = TRUE to include legacy alignments that have no sequence capture data (default: FALSE)
 include.all.together = TRUE to combine the new legacy+sequence capture alignments with the sequence capture only alignments (default: FALSE)
-trim.to.legacy = TRUE to trim alignments to the legacy sequence length (default: FALSE)
 threads = number of threads
 memory = amount of memory in GigaBytes
 overwrite = TRUE to overwrite output directories
