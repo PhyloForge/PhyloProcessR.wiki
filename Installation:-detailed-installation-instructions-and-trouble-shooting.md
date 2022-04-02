@@ -1,14 +1,14 @@
 # Installation of R package
 
-PHYLOCAP is an R package that has been tested on R version 3.5 or greater. To install PHYLOCAP, you can use the R package devtools. Here are step-by-step instructions for installation:
+PHYLOCAP is an R package that has been tested on R version 4 or greater. To install PhyloCap, you can use the R package devtools. Here are step-by-step instructions for installation:
 
 1) Install devtools by typing in your R console: install.packages("devtools")
 
-2) Install PHYLOCAP by typing in your R console: devtools::install_github("chutter/PHYLOCAP", update = "never")
+2) Install PhyloCap by typing in your R console: devtools::install_github("chutter/PhyloCap", update = "never")
 
 3) Devtools will ask you to install the package dependecies, select "Yes". If devtools asks you to update packages, you may choose to do so. I would recommend not to install packages from source if devtools asks you and to include the update parameter set to "never" in install_github. 
 
-4) Devtools should finish and say the package loaded properly. Load the package with library(PHYLOCAP). 
+4) Devtools should finish and say the package loaded properly. Load the package with library(PhyloCap). 
 
 And installation should be done! 
 
