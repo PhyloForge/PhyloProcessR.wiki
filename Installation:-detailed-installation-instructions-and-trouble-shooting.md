@@ -28,6 +28,7 @@ From CRAN
 - foreach
 - doparallel
 - rdrop2
+- biomartr
 
 From BioConductor
 - rsamtools
@@ -70,7 +71,7 @@ conda config --set channel_priority flexible
 3. Finally, the required programs can be installed in two commands. The programs should be installed together so that the correct package dependency versions can be sorted out. 
 
 ```
-conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2
+conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
 conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.1.0 gatk4 trimal iqtree
 ```
@@ -85,11 +86,11 @@ Problem 1. You are on a cluster and anaconda is throwing errors regarding write 
 Here’s the fix:
 
 1. Log into your cluster 
-2. module load anaconda (don’t install PhyloCap yet)
+2. module load anaconda (don’t install PhyloCap yet) or install new anaconda in home directory (depends on what your cluster prefers)
 3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
-4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go instead of a temp folder you cannot write to:
+4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go:
 
 pkgs_dirs:
   - $WORK/conda/pkgs
 
-Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. 
+Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access.
