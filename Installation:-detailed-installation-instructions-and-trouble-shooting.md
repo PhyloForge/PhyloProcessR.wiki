@@ -107,7 +107,9 @@ Here’s the fix:
 3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
 4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go:
 
+```
 pkgs_dirs:
   - $WORK/conda/pkgs
+```
 
 Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access.
