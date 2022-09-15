@@ -18,22 +18,18 @@ Everything is now ready to run the function, which you can do as follows:
 
 ```r
 
-integrateLegacy(alignment.directory = NULL,
-                alignment.format = "phylip",
-                output.directory = NULL,
-                output.format = "phylip",
-                legacy.directory = NULL,
-                legacy.format = "phylip",
-                target.markers = NULL,
-                combine.same.sample = TRUE,
-                include.uncaptured.legacy = FALSE,
-                include.all.together = FALSE,
-                threads = 1,
-                memory = 1,
-                overwrite = FALSE,
-                quiet = FALSE,
-                mafft.path = NULL,
-                blast.path = NULL) 
+summary.sampleSpecificity(read.directory = NULL,
+                          sub.directory = NULL,
+                          target.fasta = NULL,
+                          output.name = "sample-specificity",
+                          sample.groups = NULL,
+                          threads = 1,
+                          memory = 1,
+                          overwrite = FALSE,
+                          quiet = FALSE,
+                          bwa.path = NULL,
+                          picard.path = NULL,
+                          samtools.path = NULL)
 
 ```
 
