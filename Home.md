@@ -12,4 +12,6 @@ Here you will find the Wiki Tutorials for using PhyloCap
 
 [Tutorial 3: Advanced function use](https://github.com/chutter/PhyloCap/wiki/Tutorial-3:-Advanced-function-use)
 
-[Tutorial 4: Combine legacy genbank data with sequence capture](https://github.com/chutter/PhyloCap/wiki/Tutorial-4:-Legacy-Integration)
+[Tutorial 4: Assess sequence capture results](https://github.com/chutter/PhyloCap/wiki/Tutorial-4:-Assess-results)
+
+[Tutorial 5: Combine legacy genbank data with sequence capture](https://github.com/chutter/PhyloCap/wiki/Tutorial-4:-Legacy-Integration)
