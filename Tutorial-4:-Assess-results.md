@@ -2,17 +2,19 @@ This page will be updated in more detail in the future, for now here are some in
 
 This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 species from a genus and there is data available for the gene RAG1 for 60 species on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
 
+
+# Sample Specificity
+
+This function will calculate the specificity for each sample. The specificity is defined as the percent of cleaned reads that map to the target markers from probe capture. 
+
+
 What is needed to get started: 
 
-1) Run the pipeline workflow-1 and workflow-2 to obtain alignments for your sequence capture dataset. You will want to use the "untrimmed_all-markers" folder as trimming may have modified the alignment too much. You can trim again after. Alternatively, if you have not processed your data with PhyloCap, any set of alignments from other pipelines will work. 
+1) Run the pipeline workflow-1 to completion to obtain the assembled contigs and folders containing cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
 
-2) If you want to integrate mitochondrial data with the mitochondrial by-catch from your sequence capture raw reads, please run the MitoCap pipeline first on your sequence capture samples. MitoCap available here: https://github.com/chutter/MitoCap
+EXAMPLE
 
-3) Obtain your GenBank data for the same loci/samples you have in your sequence capture dataset. Optionally, you can also include alignments for markers not in your sequence capture set of markers by setting the "include.uncaptured.legacy" option to TRUE. 
-
-4) Make sure the names in the legacy alignment match the names in the sequence capture alignment, if you wish for the samples to be combined. If they have different names they will be treated as different samples. It is important to include the same samples/species if available in case the marker was not successfully captured for the sequence capture sample. The function will combine sequences from the same sample (or species) if desired also. 
-
-5) Finally, place your legacy marker data in a directory named informatively placed in your "alignments" folder, which should contain the "untrimmed_all-markers" folder or whichever alignments you are using. The alignments can be saved as either fasta or phylip, and they do not need to be aligned. 
+2) The second folder necessary is the "draft-assemblies" sub-directory found in the "data-analysis" main directory. These are assembled contigs from sPades from the PhyloCap pipeline or they can be assembled contigs from any other source. The assembled contig files are named after each sample that should correspond exactly in name to the sub-directories of cleaned reads from above (i.e. no "Sample-Name_contigs.fa", should be "Sample-Name.fa". The PhyloCap pipeline names them in this fashion, ready to use for this function. 
 
 Everything is now ready to run the function, which you can do as follows: 
 
