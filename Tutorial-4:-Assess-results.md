@@ -1,6 +1,34 @@
-This page will be updated in more detail in the future, for now here are some instructions for function use
+This tutorial is a guide to calculating various summary statistics for 1) the cleaned reads; 2) finished assemblies; 3) sample specificity and 4) sample sensitivity.  
 
-This tutorial is a guide to using the "integrateLegacy" function, which allows you to combine existing Sanger or other types of data into your sequence capture dataset. For example, if you have only 30 species from a genus and there is data available for the gene RAG1 for 60 species on GenBank, you can include these extra samples in your sequence capture alignment to increase taxon sampling. This may be useful for comparative methods studies or in creating a strongly supported backbone in hopes the overall tree will be supported. 
+
+# Sample read statistics
+
+This function will calculate some basic statistics of your cleaned reads (e.g., total nucleotides, total gig abases, total read pairs). This function can be run on any folder of reads and the same statistics will be calculated. For the cleaned reads, run the pipeline workflow-1 to completion to obtain directories named for each sample that contain the cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
+
+Everything is now ready to run the function, which you can do as follows: 
+
+```r
+
+readStats(read.directory = NULL,
+          output.name = "read-stats",
+          overwrite = FALSE,
+          quiet = FALSE)
+
+```
+
+Where the parameters for the function are: 
+
+```
+read.directory: your main directory of reads, organized by sub-directories named for each sample containing reads (read1 and read2) within the main directory. 
+output.directory: output directory name for raw statistics for each sample and the summary table.
+overwrite = TRUE to overwrite output directories
+quiet = TRUE to display verbose output
+
+```
+
+
+# Sample assembly statistics
+
 
 
 # Sample Specificity
