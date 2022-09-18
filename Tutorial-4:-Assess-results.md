@@ -3,7 +3,7 @@ This tutorial is a guide to calculating various summary statistics for 1) the cl
 
 # Sample read statistics
 
-This function will calculate some basic statistics of your cleaned reads (e.g., total nucleotides, total GigaBases, total read pairs). This function can be run on any folder of reads and the same statistics will be calculated. For the cleaned reads, run the pipeline workflow-1 to completion to obtain directories named for each sample that contain the cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
+This function will calculate some basic statistics of your cleaned reads (e.g., total nucleotides, total GigaBases, total read pairs). This function can be run on any directory of reads and the same statistics will be calculated. For the cleaned reads, run the pipeline workflow-1 to completion to obtain directories named for each sample that contain the cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
 
 Everything is now ready to run the function, which you can do as follows: 
 
@@ -91,7 +91,7 @@ overwrite = TRUE to overwrite output directories
 quiet = TRUE to display verbose output
 bwa.path = path to boa (i.e., usr/local.bin/)
 picard.path = path to picard (i.e., usr/local.bin/)
-samtools.path = path to samtools (i.e. usr/local/bin/
+samtools.path = path to samtools (i.e. usr/local/bin/)
 
 ```
 
