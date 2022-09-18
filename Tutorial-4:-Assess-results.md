@@ -3,32 +3,50 @@ This tutorial is a guide to calculating various summary statistics for 1) the cl
 
 # Sample read statistics
 
-This function will calculate some basic statistics of your cleaned reads (e.g., total nucleotides, total gig abases, total read pairs). This function can be run on any folder of reads and the same statistics will be calculated. For the cleaned reads, run the pipeline workflow-1 to completion to obtain directories named for each sample that contain the cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
+This function will calculate some basic statistics of your cleaned reads (e.g., total nucleotides, total GigaBases, total read pairs). This function can be run on any folder of reads and the same statistics will be calculated. For the cleaned reads, run the pipeline workflow-1 to completion to obtain directories named for each sample that contain the cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
 
 Everything is now ready to run the function, which you can do as follows: 
 
 ```r
 
 readStats(read.directory = NULL,
-          output.name = "read-stats",
-          overwrite = FALSE,
-          quiet = FALSE)
+          output.directory = "read-stats",
+          overwrite = FALSE)
 
 ```
 
 Where the parameters for the function are: 
 
 ```
-read.directory: your main directory of reads, organized by sub-directories named for each sample containing reads (read1 and read2) within the main directory. 
+read.directory: main directory of reads; organized by sub-directories named for each sample containing reads (read1 and read2) within the main directory. 
 output.directory: output directory name for raw statistics for each sample and the summary table.
 overwrite = TRUE to overwrite output directories
-quiet = TRUE to display verbose output
 
 ```
 
 
 # Sample assembly statistics
 
+This function will calculate some basic statistics of your assembled contigs (e.g., total nucleotides, total MegaBases, number of contigs, mean contig length, median contig length, minimum contig length and maximum contig length). This function can be run on any directory of assemblies and the same statistics will be calculated. To obtain assemblies from PhyloCap, run the pipeline workflow-1 to completion to obtain the directory "data-analysis/draft-assemblies" which contains the draft Spades assembly from each sample. If you used another pipeline, what you will need is a main directory that contains fasta files named for each of your samples (e.g., Genus-species.fa). 
+
+Once you have assemblies, the function can be used as follows: 
+
+```r
+
+assemblyStats(assembly.directory = NULL,
+              output.directory = "assembly-stats",
+              overwrite = FALSE)
+
+```
+
+Where the parameters for the function are: 
+
+```
+assembly.directory: your main directory of assemblies which contain the contigs for each sample. 
+output.directory: output directory name for raw statistics for each sample and the summary table.
+overwrite = TRUE to overwrite output directories
+
+```
 
 
 # Sample Specificity
@@ -49,10 +67,8 @@ Everything is now ready to run the function, which you can do as follows:
 ```r
 
 summary.sampleSpecificity(read.directory = NULL,
-                          sub.directory = NULL,
                           target.fasta = NULL,
                           output.name = "sample-specificity",
-                          sample.groups = NULL,
                           threads = 1,
                           memory = 1,
                           overwrite = FALSE,
@@ -66,22 +82,16 @@ summary.sampleSpecificity(read.directory = NULL,
 Where the parameters for the function are: 
 
 ```
-alignment.directory: directory of your sequence capture alignments 
-alignment.format: "phylip" or "fasta"
-output.directory: output directory name for your final alignments that include all sequence capture and legacy data
-output.format: "phylip" or "fasta"
-legacy.directory: directory of your legacy/GenBank alignments 
-legacy.format: "phylip"
-target.markers: path to the target marker file used for sequence capture. Not the probe file. 
-combine.same.sample: TRUE to combine samples with the same name present in both sequence capture and legacy datasets
-include.uncaptured.legacy = TRUE to include legacy alignments that have no sequence capture data (default: FALSE)
-include.all.together = TRUE to combine the new legacy+sequence capture alignments with the sequence capture only alignments (default: FALSE)
+read.directory: directory of your sequence capture alignments 
+target.fasta: the marker/locus file that was used for the sequencing capture probe design (i.e., your targets)_
+output.name: output name for the directory of sample raw data and summarized for each sample
 threads = number of threads
 memory = amount of memory in GigaBytes
 overwrite = TRUE to overwrite output directories
 quiet = TRUE to display verbose output
-mafft.path = path to mafft
-blast.path = path to blast
+bwa.path = path to boa (i.e., usr/local.bin/)
+picard.path = path to picard (i.e., usr/local.bin/)
+samtools.path = path to samtools (i.e. usr/local/bin/
 
 ```
 
@@ -89,4 +99,5 @@ The default output is one directory named "output.directory"-only, which is your
 
 And with that, everything should be ready for downstream trimming and analyses! 
 
+# Sample Sensitivity
 
