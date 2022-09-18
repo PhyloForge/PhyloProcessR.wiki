@@ -56,11 +56,11 @@ This function will calculate the specificity for each sample. The specificity is
 
 What is needed to get started: 
 
-1) Run the pipeline workflow-1 to completion to obtain the assembled contigs and folders containing cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
+1) Run the pipeline workflow-1 to completion to obtain the assembled contigs and directories containing cleaned reads. You will want to use the "cleaned-reads" directory as these will be free of adaptors, low quality bases/reads, duplicates, and other organism contamination, but not merged or reduced in any other way. If you used another pipeline, what you will need is a main directory that contains sub-directories named for your samples, with the reads in each sub-directory.
 
 EXAMPLE
 
-2) The second folder necessary is the "draft-assemblies" sub-directory found in the "data-analysis" main directory. These are assembled contigs from sPades from the PhyloCap pipeline or they can be assembled contigs from any other source. The assembled contig files are named after each sample that should correspond exactly in name to the sub-directories of cleaned reads from above (i.e. no "Sample-Name_contigs.fa", should be "Sample-Name.fa". The PhyloCap pipeline names them in this fashion, ready to use for this function. 
+2) The second component needed is the "draft-assemblies" sub-directory found in the "data-analysis" main directory. These are assembled contigs from sPades from the PhyloCap pipeline or they can be assembled contigs from any other source. The assembled contig files are named after each sample that should correspond exactly in name to the sub-directories of cleaned reads from above (i.e. no "Sample-Name_contigs.fa", should be "Sample-Name.fa". The PhyloCap pipeline names them in this fashion, ready to use for this function. 
 
 Everything is now ready to run the function, which you can do as follows: 
 
@@ -95,9 +95,43 @@ samtools.path = path to samtools (i.e. usr/local/bin/)
 
 ```
 
-The default output is one directory named "output.directory"-only, which is your chosen output directory with only the legacy markers. IF you set "include.all.together" as TRUE, then you will have a directory named "output.directory"-all, which will contain all the legacy alignments and the sequence capture alignments, replacing the old sequence capture alignments without the added taxa. 
-
-And with that, everything should be ready for downstream trimming and analyses! 
 
 # Sample Sensitivity
 
+This function will calculate the sensitivity for each sample. The sensitivity is defined as the percent in basepairs of post assembly contigs that overlap with the target markers. The inverse of this value can also be used to quantify missing data per sample. 
+
+
+What is needed to get started: 
+
+1) Run the pipeline workflow-1 to completion to obtain the assembled contigs. Using the assembled contigs, run workflow-2 to obtain alignments for each marker. From the PhyloCap pipeline you will need the directory "untrimmed_all-markers".
+
+2) The second necessary component is the target marker fasta file used in probe design. This should contain only the region of the marker used for probes to accurately quantify sequence capture success.  
+
+Once alignments are ready, you can calculate sensitivity by: 
+
+```r
+
+summary.sampleSensitivity(alignment.directory = NULL,
+                          target.fasta = NULL,
+                          output.directory = "sample-specificity",
+                          threads = 1,
+                          memory = 1,
+                          overwrite = FALSE,
+                          quiet = FALSE,
+                          mafft.path = NULL)
+
+```
+
+Where the parameters for the function are: 
+
+```
+alignment.directory: directory of your sequence capture alignments 
+target.fasta: the marker/locus file that was used for the sequencing capture probe design (i.e., your targets)
+output.directory: output name for the directory of sample raw data and summarized for each sample
+threads = number of threads
+memory = amount of memory in GigaBytes
+overwrite = TRUE to overwrite output directories
+quiet = TRUE to display verbose output
+mafft.path = path to mafft (i.e., usr/local.bin/)
+
+```
