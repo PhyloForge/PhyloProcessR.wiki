@@ -59,6 +59,10 @@ Once you have assemblies, the function can be used as follows:
 paralogStats(assembly.directory = "directory/of/your/assembled/contigs",
              target.file = "path/to/target/marker/file,
              output.directory = "paralog-stats",
+             threads = 1,
+             memory = 1,
+             overwrite = FALSE,
+             quiet = FALSE,
              overwrite = FALSE,
              blast.path = NULL)
 
@@ -70,7 +74,11 @@ Where the parameters for the function are:
 assembly.directory: your main directory of assemblies which contain the contigs for each sample. 
 target.file: the marker/locus file that was used for the sequencing capture probe design (i.e., your targets)
 output.directory: output directory name for raw statistics for each sample and the summary table.
+threads = number of threads
+memory = amount of memory in GigaBytes
 overwrite = TRUE to overwrite output directories
+quiet = TRUE to display verbose output
+blast.path = path to blast, or anaconda environment directory (i.e., usr/local.bin/)
 
 ```
 
