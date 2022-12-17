@@ -1,4 +1,4 @@
-# Installation of Miniconda
+# Step 1. Installation of Miniconda
 
 Miniconda is recommended for PhyloCap as it is a smaller version of anaconda that takes up less space and uses fewer files. This is especially important for clusters that have a limit on the number of files. 
 
@@ -15,7 +15,7 @@ bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
 ```
 
 
-# Installation of R package
+# Step 2: Installation of R package
 
 PHYLOCAP is an R package that has been tested on R version 4 or greater. To install PhyloCap, you can use the R package devtools. Here are step-by-step instructions for installation:
 
@@ -30,7 +30,7 @@ PHYLOCAP is an R package that has been tested on R version 4 or greater. To inst
 And installation should be done! 
 
 
-# Installation of prerequisites 
+# Step 3. Installation of prerequisites 
 
 PhyloCap uses several R packages and other outside programs for certain functions. 
 
@@ -90,7 +90,7 @@ conda config --set channel_priority flexible
 ```
 conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
-conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.1.0 gatk4 trimal iqtree
+conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.1.0 gatk4 trimal iqtree blast fastqspliter
 
 conda install -c anaconda python=3.9
 
