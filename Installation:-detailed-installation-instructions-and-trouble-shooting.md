@@ -6,11 +6,11 @@ First, you will need to go here and download the installation file.
 
 https://docs.conda.io/en/latest/miniconda.html
 
-Second, you will install miniconda as follows (follow and answer all the prompts in the installation). 
+Second, you will install miniconda as follows (follow and answer all the prompts in the installation). Replace the Xs with the specific version name downloaded.  
 
 ```
 
-bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
+bash Miniconda3-pyXX_XXX-Linux-x86_64.sh
 
 ```
 
