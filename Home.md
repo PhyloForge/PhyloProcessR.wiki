@@ -8,7 +8,7 @@ Here you will find the Wiki Tutorials for using PhyloCap
 
 [Tutorial 1: PhyloCap configuration](https://github.com/chutter/PhyloCap/wiki/Tutorial-1:-PhyloCap-configuration)
 
-[Tutorial 2: PhyloCap pipeline workflows](https://github.com/chutter/PhyloCap/wiki/Tutorial-2:-PhyloCap-quick-start-pipeline)
+[Tutorial 2: PhyloCap pipeline workflows](https://github.com/chutter/PhyloCap/wiki/Tutorial-2:-PhyloCap-pipeline-workflows)
 
 [Tutorial 3: Advanced function use](https://github.com/chutter/PhyloCap/wiki/Tutorial-3:-Advanced-function-use)
 
