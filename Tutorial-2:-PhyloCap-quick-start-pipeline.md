@@ -23,15 +23,38 @@ checkMD5(read.directory = NULL,
          overwrite = FALSE) 
 ```
 
+Where the function parameters are as follows:
 
+```
+read.directory = the main directory that contains all your reads
+md5.file.name = MD5.txt, or whatever the file name for the MD5 hash sequence is
+md5.type = "single-file" is where the MD5.txt is a single file for all the samples
+           "many-files" is where the MD5.txt is provided separately for each sample
+output.name = name of the output .csv file with the data
+overwrite = whether to overwrite the output file or not
+```
 
+The output file will have the sample name read in the first column and "PASS" or "FAIL" in the second column, where "FAIL" the checksum does not match which means your file is either corrupted or did not download completely. 
 
+Second, as an added check, you can also check the file size of each of your read files. A file of file sizes is often provided by sequencing centers as a single checkSize.txt file. 
 
-utility.checkFileSize = function(read.directory = NULL,
-                                check.file = NULL,
-                                output.name = "read-fileSize",
-                                overwrite = FALSE)
+utility.checkFileSize(read.directory = NULL,
+                      check.file.name = NULL,
+                      output.name = "check-fileSize",
+                      overwrite = FALSE)
 
+Where the function parameters are as follows:
+
+```
+read.directory = the main directory that contains all your reads
+check.file.name = checkSize.txt, or whatever the file name for the file sizes 
+output.name = name of the output .csv file with the read file sizes
+overwrite = whether to overwrite the output file or not
+```
+
+The output file will have the sample name read in the first column and "PASS" or "FAIL" in the second column, where "FAIL" the file size does not match which means your file is either corrupted or did not download completely. 
+
+Once both of these look good, Workflow 1 is ready to begin!
 
 # Workflow 1
 
