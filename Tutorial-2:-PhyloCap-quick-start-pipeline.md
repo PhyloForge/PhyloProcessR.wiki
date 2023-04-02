@@ -39,10 +39,10 @@ The output file will have the sample name read in the first column and "PASS" or
 Second, as an added check, you can also check the file size of each of your read files. A file of file sizes is often provided by sequencing centers as a single checkSize.txt file. 
 
 ```R
-utility.checkFileSize(read.directory = NULL,
-                      check.file.name = NULL,
-                      output.name = "check-fileSize",
-                      overwrite = FALSE)
+checkFileSize(read.directory = NULL,
+              check.file.name = NULL,
+              output.name = "check-fileSize",
+              overwrite = FALSE)
 ```
 
 Where the function parameters are as follows:
