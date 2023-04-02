@@ -58,9 +58,9 @@ The output file will have the sample name read in the first column and "PASS" or
 
 Once both of these look good, Workflow 1 is ready to begin!
 
-# Workflow 1
+# Workflow 1: raw read preprocessing
 
-2) Once everything is ready, you can run the pipeline with the command line "Rscript" function after activating the PhyloCap anaconda environment, which is especially necessary for cluster environments that lack a GUI. This command can be placed in a job script along with the PhyloCap anaconda environment activation. 
+1) Once everything is ready, you can run the pipeline with the command line "Rscript" function after activating the PhyloCap anaconda environment, which is especially necessary for cluster environments that lack a GUI. This command can be placed in a job script along with the PhyloCap anaconda environment activation. 
 
 ```bash
 
@@ -71,15 +71,13 @@ Rscript workflow-1_preprocess.R
 
 Alternatively, you can open "workflow-1_preprocess.R" and the subsequent workflows and run the R script function-by-function in your favorite R IDE (e.g. stock R, RStudio). 
 
-3) Snake make pipeline with job management coming soon. 
+2) The results you should expect are as follows: 
 
-
-4) The results you should expect are as follows: 
-
-If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. The following will be generated in the first step of the pipeline: 
+If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. If this is not provided, then your samples will be named after your file names, which may not look pretty. This, however, can be changed later with manual rename functions from PhyloCap. The following will be generated in the first step of workflow-1: 
 
 ```
      /Project_Name
+      ├── /workflows
       ├── /processed-reads
       ├───── /organized-reads
       │          ├── Spinomantis_elegans_CRH111_R1.fastq.gz
@@ -92,8 +90,7 @@ If "organize.reads" is set to TRUE in the configuration file, and the file_renam
       │          └── Mantidactylus_femoralis_CRH2340_R2.fastq.gz
       ├── target_markers.fa
       ├── file_rename.csv
-      ├── decontamination_files.txt
-      └── configuration-file.txt
+      └── decontamination_database.csv
 ```
 
 Next, if the decontamination function is used, PhyloCap will download the relevant contaminations to the "contaminant-references" folder in the main directory. 
@@ -101,12 +98,12 @@ Next, if the decontamination function is used, PhyloCap will download the releva
 ```
      /Project_Name
       ├── /contaminant-references
+      ├── /workflows
       ├── /processed-reads
       ├───── /organized-reads
       ├── target_markers.fa
       ├── file_rename.csv
-      ├── decontamination_files.txt
-      └── configuration-file.txt
+      └── decontamination_database.csv
 ```
 
 After the reads are organized and decontamination genomes are downloaded, PhyloCap will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
@@ -114,17 +111,22 @@ After the reads are organized and decontamination genomes are downloaded, PhyloC
 ```
      /Project_Name
       ├── /contaminant-references
+      ├── /workflows
       ├── /processed-reads
       │   ├── /organized-reads
       │   ├── /adaptor-removed-reads
       │   ├── /decontaminated-reads
-      │   ├── /pe-merged-reads
-      │   └── /spades-assembly
+      │   ├── /normalized-reads
+      │   └── /pe-merged-reads
       ├── target_markers.fa
       ├── file_rename.csv
-      ├── decontamination_files.txt
-      └── configuration-file.txt
+      └── decontamination_database.csv
 ```
+
+Double-check to see that there are reads in pe-merged-reads, which means the preprocessing worked completely and your reads are ready for assembly. At minimum, the pe-merged-reads and decontaminated-reads directories should be kept, as the pe-merged-reads are used for assembly and decontaminated-reads are used for the optional variant calling step after assembly. 
+
+
+# Workflow 2: Assembly
 
 After assembly, PhyloCap will create a "data-analysis" directory that contains the draft assemblies. The "data-analysis" folder will be the main products of the pipeline that include the raw assembled contigs ("draft-assemblies"), consensus assemblies ("consensus-assemblies"), iupac SNP called assembled ("iupac-assemblies") and haplocontig assemblies ("haplo-assemblies"). 
 
