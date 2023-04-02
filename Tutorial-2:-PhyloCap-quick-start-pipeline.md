@@ -1,16 +1,39 @@
-After PhyloCap and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions) or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
+After PhyloCap and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions), called "workflows", or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
 
 1) For the quick-start R script, you first need to follow Tutorial 1 in setting up your working directory and configuration files. Initially, you should have the following files before you begin: 
 
 
 ```
      /Project_Name
-      ├── Run_PhyloCap_Pipeline.R
-      ├── target_markers.fa
+      ├── workflows/
+      ├── your_target_markers.fa
       ├── file_rename.csv
-      ├── decontamination_files.txt
-      └── configuration-file.txt
+      └── decontamination_database.csv
 ```
+
+2) Some things that should be done before running the workflows is making sure your files downloaded properly and completely from the sequencing center. This should be done quickly to ensure the center still has your data in case something goes wrong in the file transfer. PhyloCap provides two functions for this check: checkMD5() and checkFileSize(). 
+
+First, checkMD5() will compare the MD5 hash sequence (a unique sequence of characters your file will have) provided by the sequencing center (most should do this) with the actual hash sequence calculated from the file. The function here will use the "md5" program that included with all Unix-based operating systems, and if not it can be installed separately for any OS. To run the function: 
+
+```R
+checkMD5(read.directory = NULL,
+         md5.file.name = NULL,
+         md5.type = c("single-file", "many-files"),
+         output.name = "md5-check",
+         overwrite = FALSE) 
+```
+
+
+
+
+
+utility.checkFileSize = function(read.directory = NULL,
+                                check.file = NULL,
+                                output.name = "read-fileSize",
+                                overwrite = FALSE)
+
+
+# Workflow 1
 
 2) Once everything is ready, you can run the pipeline with the command line "Rscript" function after activating the PhyloCap anaconda environment, which is especially necessary for cluster environments that lack a GUI. This command can be placed in a job script along with the PhyloCap anaconda environment activation. 
 
@@ -18,10 +41,10 @@ After PhyloCap and its dependencies are install, you can either use one of R scr
 
 conda activate PhyloCap
 
-Rscript Run_PhyloCap_Pipeline.R
+Rscript workflow-1_preprocess.R
 ```
 
-Alternatively, you can open "Run_PhyloCap_Pipeline.R" and run the R script function-by-function in your favorite R IDE (e.g. stock R, RStudio). 
+Alternatively, you can open "workflow-1_preprocess.R" and the subsequent workflows and run the R script function-by-function in your favorite R IDE (e.g. stock R, RStudio). 
 
 3) Snake make pipeline with job management coming soon. 
 
