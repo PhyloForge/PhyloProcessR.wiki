@@ -1,5 +1,7 @@
 After PhyloCap and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions), called "workflows", or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
 
+# Data pre-check and setup
+
 1) For the quick-start R script, you first need to follow Tutorial 1 in setting up your working directory and configuration files. Initially, you should have the following files before you begin: 
 
 
@@ -36,7 +38,7 @@ overwrite = whether to overwrite the output file or not
 
 The output file will have the sample name read in the first column and "PASS" or "FAIL" in the second column, where "FAIL" the checksum does not match which means your file is either corrupted or did not download completely. 
 
-Second, as an added check, you can also check the file size of each of your read files. A file of file sizes is often provided by sequencing centers as a single checkSize.txt file. 
+Second, as an added check, the checkFileSize() function is provided to also check the file size of each of the read files. A file of file sizes is often provided by sequencing centers as a single checkSize.txt file. 
 
 ```R
 checkFileSize(read.directory = NULL,
