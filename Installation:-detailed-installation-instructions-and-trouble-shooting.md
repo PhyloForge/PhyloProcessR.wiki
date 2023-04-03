@@ -69,7 +69,7 @@ The R packages and outside programs can be installed manually. The easiest and q
 1. Create new environment:
 
 ```bash
-conda create -n PhyloCap
+conda create -n PhyloCap python=3.9
 
 conda activate PhyloCap
 ```
@@ -98,9 +98,8 @@ conda config --set channel_priority flexible
 ```
 conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
-conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
+conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.16.1 gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
 
-conda install -c anaconda python=3.9
 
 ```
 
