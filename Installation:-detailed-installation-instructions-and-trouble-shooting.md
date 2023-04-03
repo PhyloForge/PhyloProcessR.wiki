@@ -98,7 +98,7 @@ conda config --set channel_priority flexible
 ```
 conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
-conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools gatk4=4.4.0.0 trimal iqtree blast fastqspliter
+conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
 
 conda install -c anaconda python=3.9
 
