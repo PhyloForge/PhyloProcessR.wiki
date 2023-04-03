@@ -93,7 +93,7 @@ conda config --set channel_priority flexible
 ```
 
 
-3. Finally, the required programs can be installed in two commands. The programs should be installed together so that the correct package dependency versions can be sorted out. 
+3. Finally, the required programs can be installed with these commands. The programs should be installed together so that the correct package dependency versions can be sorted out. 
 
 ```
 conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
