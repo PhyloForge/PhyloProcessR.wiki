@@ -96,9 +96,11 @@ conda config --set channel_priority flexible
 3. Finally, the required programs can be installed with these commands. The programs should be installed together so that the correct package dependency versions can be sorted out. 
 
 ```
+conda install -c bioconda -c conda-forge -c defaults samtools=1.16.1
+
 conda install -c conda-forge r-base=4.0.2 r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
-conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa samtools=1.16.1 gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
+conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
 
 
 ```
