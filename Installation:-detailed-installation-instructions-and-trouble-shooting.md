@@ -123,4 +123,4 @@ pkgs_dirs:
   - $WORK/conda/pkgs
 ```
 
-Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access.
+Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access requiring sudo, which is not allowed on public HPC clusters.
