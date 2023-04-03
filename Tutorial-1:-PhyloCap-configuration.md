@@ -1,9 +1,9 @@
 
-This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. PhyloCap can be run either as a continuous SnakeMake pipeline that executes each R function and automatically allocates resources and generates job scripts from the command line. Alternatively, the functions can be run on their own in a normal R environment if you would like to construct your own pipeline or if only a few functions are needed. 
+This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. PhyloCap can be run either as a continuous pipeline that executes each R function and automatically allocates resources and generates job scripts from the command line. Alternatively, the functions can be run on their own in a normal R environment if you would like to construct your own pipeline or if only a few functions are needed. 
 
 ## Create configuration file
 
-The configuration file is quite simple for PhyloCap to function properly, where the following settings can be modified and customized to run the entire pipeline in a single command. An example file is included in the setup-configuration_files from the main branch ("configuration-file.txt"), and can be edited to your projects specifications. 
+The configuration file is quite simple for PhyloCap to function properly, where the following settings can be modified and customized to run the entire pipeline in a single command. An example file is included in the "workflows" directory from the main branch ("configuration-file.R"), and can be edited to your projects specifications. 
 
 An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
 
@@ -88,18 +88,20 @@ The beginning directory structure should be:
 
 ```
      /Project_Name
+      ├── /workflows
       ├── target_markers.fa
       ├── file_rename.csv
       ├── decontamination_files.txt
-      └── configuration-file.txt
+      └── configuration-file.R
 
 */ denotes directory
 
 ```
 
-Where raw-reads can be located anywhere. If the file_rename.csv file is used, then the following will be generated: 
+Where raw-reads can be located anywhere. If the file_rename.csv file is used, then the following will be generated in the first step of the pipeline in workflow-1 (see Tutorial 2): 
 
      /Project_Name
+      ├── /workflows
       ├── /processed-reads
       ├─────  /organized-reads
       │          ├── Spinomantis_elegans_CRH111_R1.fastq.gz
