@@ -110,7 +110,7 @@ PhyloCap should be ready to go, see the main tutorial to continue!
 
 # Troubleshooting 
 
-Problem 1. You are on a cluster and anaconda is throwing errors regarding write permissions (the "NotWriteableError"). 
+Issue 1. You are on a cluster and anaconda is throwing errors regarding write permissions (the "NotWriteableError"). 
 
 Here’s the fix:
 
@@ -124,4 +124,16 @@ pkgs_dirs:
   - $WORK/conda/pkgs
 ```
 
-Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files if they have been there too long. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access requiring sudo, which is not allowed on public HPC clusters.
+Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files and also doesn't have number of file limits, as anaconda (even Miniconda) generates many many files. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access requiring sudo, which is not allowed on research HPC clusters.
+
+Issue 2. You want to permanently change your environment folder so you don't have to manually type the path in every time you activate the environment. 
+
+1. Log into your cluster 
+2. module load anaconda (don’t install PhyloCap yet) or install new anaconda in home directory (depends on what your cluster prefers)
+3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
+4. Copy and paste these 2 lines into the file, which will specify a new location for environments to go:
+
+```
+envs_dirs:
+  - $WORK/conda/envs
+```
