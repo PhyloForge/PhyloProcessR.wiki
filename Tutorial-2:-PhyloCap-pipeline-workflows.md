@@ -168,3 +168,7 @@ The final steps of the pipeline will match your sequence capture targets to your
       ├── decontamination_files.txt
       └── configuration-file.txt
 ```
+
+# Workflow 3: Variant calling
+
+After assembly, PhyloCap will create a "data-analysis" directory that contains the draft assemblies. Variants will be called directly on these assemblies. 
