@@ -36,21 +36,9 @@ PhyloCap uses several R packages and other outside programs for certain function
 
 1. R packages
 
-From CRAN
-- devtools
-- ape
-- stringr
-- data.table
-- seqinr
-- foreach
-- doparallel
-- rdrop2
-- biomartr
+From CRAN: devtools, ape, stringr, data.table, seqinr, foreach, doparallel, rdrop2, biomartr
 
-From BioConductor
-- rsamtools
-- genomicranges
-- biostrings
+From BioConductor: rsamtools, genomicranges, biostrings
 
 2. Outside programs
 
@@ -64,7 +52,7 @@ From BioConductor
 - GATK4: variant calling functions
 - SamTools: variant calling and read mapping tools
 
-The R packages and outside programs can be installed manually. The easiest and quickest way is to use the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended. Once a version of Anaconda is installed or loaded, a new clean environment should be created for PhyloCap. Anaconda can be configured through the following steps: 
+The R packages and outside programs can be installed manually. The easiest and quickest way is to use the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended because it has a smaller footprint and fewer files. Once a version of Anaconda is installed or loaded, a new clean environment should be created for PhyloCap. Anaconda can be configured through the following steps: 
 
 1. Create new environment:
 
