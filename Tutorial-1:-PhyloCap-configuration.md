@@ -1,12 +1,11 @@
 
 This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. PhyloCap can be run either as a continuous pipeline that executes each R function and automatically allocates resources and generates job scripts from the command line. Alternatively, the functions can be run on their own in a normal R environment if you would like to construct your own pipeline or if only a few functions are needed. 
 
-## Create configuration file
+## Configuration Files
 
-The configuration file is quite simple for PhyloCap to function properly, where the following settings can be modified and customized to run the entire pipeline in a single command. An example file is included in the "workflows" directory from the main branch ("configuration-file.R"), and can be edited to your projects specifications. 
+The PhyloCap pipeline is separated into "workflows", which are distinct pipelines to accomplish bioinformatic tasks across a whole set of samples. The set of workflows include: 1) a raw read preprocessing step to ready the reads for de novo assembly; 2) an assembly step, which assembles the reads using the program Spades and optionally tries to recover and assemble missing target markers; 3) A variant calling step to refine assemblies and provide SNP data for other types of analyses; 4) an alignment workflow that aligns target markers and trims them, making them ready for phylogenetic analyses. There are also a couple phylogenetic workflows, such as 1) generating gene trees from target markers in different configurations (genes, exons, introns, etc) to be used for species tree analyses. 
 
-An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
-
+The configuration file is quite simple for PhyloCap to function properly and a separate configuration file is needed for each workflow, where the parameters can be modified and customized to run the entire pipeline in a single command. An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
 
 The most important parameters to set in the configuration file are the files paths and directories in the first block. 
 
