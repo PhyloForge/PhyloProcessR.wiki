@@ -27,23 +27,22 @@ PHYLOCAP is an R package that has been tested on R version 4 or greater. To inst
 
 4) Devtools should finish and say the package loaded properly. Load the package with library(PhyloCap). 
 
-And installation should be done! 
+And installation of the R package should be done! 
 
 
 # Step 3. Installation of prerequisites 
 
 PhyloCap uses several R packages and other outside programs for certain functions. 
 
-1. R packages
-
-From CRAN: devtools, ape, stringr, data.table, seqinr, foreach, doparallel, rdrop2, biomartr
-
-From BioConductor: rsamtools, genomicranges, biostrings
+1. R packages (R version 4.2.2 tested)
+- From CRAN: devtools, ape, stringr, data.table, seqinr, foreach, doparallel, rdrop2, biomartr
+- From BioConductor: rsamtools, genomicranges, biostrings
 
 2. Outside programs
-
 - fastp: adaptor trimming and paired-end read merging
+- ORNA: read normalization
 - bwa: read mapping
+- hisat2: alternative mapper
 - spades: assembly
 - BLAST: matching assembled contigs to targets, other utilities
 - mafft: creating alignments
@@ -52,12 +51,43 @@ From BioConductor: rsamtools, genomicranges, biostrings
 - GATK4: variant calling functions
 - SamTools: variant calling and read mapping tools
 
-The R packages and outside programs can be installed manually. The easiest and quickest way is to use the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended because it has a smaller footprint and fewer files. Once a version of Anaconda is installed or loaded, a new clean environment should be created for PhyloCap. Anaconda can be configured through the following steps: 
+To begin, you will want to clone this repository to your computer to obtain the setup files. Or alternatively go to the green "Code" button in top right of this repository and select "download ZIP".
+
+```bash
+git clone https://github.com/chutter/PhyloCap.git
+```
+
+Second, change your working directory in the terminal to the downloaded repository. The key file here is the "PhyloCap.yml" anaconda environment file, which must be present in the working directory being used. 
+
+```bash
+cd /PhyloCap/setup-configuration_files/
+```
+
+The R packages and outside programs can be installed manually (see next section) or more easily through the anaconda environment file provided (version numbers are provided in environment file if manual installation is desired). To install with the environment file, the easiest and quickest way is to first install the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended. Once installed, you can create a new environment for PhyloCap by: 
+
+```bash
+conda env create -f environment.yml -n PhyloCap
+```
+
+**** WARNING: It is possible that the environment file may fail, however, it has been tested on Linux and MacOS on April 3 2023 and installed fine. For MacOS, you must use the X84 (not M1) version of anaconda as most packages are not available for M1 but can be emulated through X84. Occasionally things break and there are manual installation methods in the Wiki (the first tutorial). 
+
+And finally, the cloned GitHub directory may be deleted after installing the prerequisites through the conda env file that manually installs the anaconda environment. There are some useful example files (also in the tutorial here), which could be saved.   
+
+To use the environment, it must first be activated in your current terminal session or placed in your cluster job script. 
+
+```bash
+conda activate PhyloCap
+```
+
+
+# Manual installation of prerequisites 
+
+The R packages and outside programs can be installed manually via anaconda or even without, which might be desired in certain situations, such as when your OS or HPC does not allow anaconda or the environment file fails installation. To install manually via anaconda:
 
 1. Create new environment:
 
 ```bash
-conda create -n PhyloCap python=3.9
+conda create -n PhyloCap
 
 conda activate PhyloCap
 ```
