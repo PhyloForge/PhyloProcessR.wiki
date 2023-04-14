@@ -15,22 +15,7 @@ bash Miniconda3-pyXX_XXX-Linux-x86_64.sh
 ```
 
 
-# Step 2: Installation of R package
-
-PHYLOCAP is an R package that has been tested on R version 4 or greater. To install PhyloCap, you can use the R package devtools. Here are step-by-step instructions for installation:
-
-1) Install devtools by typing in your R console: install.packages("devtools")
-
-2) Install PhyloCap by typing in your R console: devtools::install_github("chutter/PhyloCap", update = "never")
-
-3) Devtools will ask you to install the package dependecies, select "Yes". If devtools asks you to update packages, you may choose to do so. I would recommend not to install packages from source if devtools asks you and to include the update parameter set to "never" in install_github. 
-
-4) Devtools should finish and say the package loaded properly. Load the package with library(PhyloCap). 
-
-And installation of the R package should be done! 
-
-
-# Step 3. Installation of prerequisites 
+# Step 2. Installation of prerequisites 
 
 PhyloCap uses several R packages and other outside programs for certain functions. 
 
@@ -78,6 +63,28 @@ To use the environment, it must first be activated in your current terminal sess
 ```bash
 conda activate PhyloCap
 ```
+
+
+# Step 3: Installation of R package
+
+The main functions of PhyloCap are contained in an R package that has been tested on R version 4.2.2 and use the listed programs above along with custom scripts. To install PhyloCap from GitHub, you can use the R package devtools included in the environment above. When running in a cluster environment, the code for installation here should be included at the top of your R script with your selected PhyloCap functions. Here are step-by-step instructions for installation:
+
+1) Install PhyloCap by typing in your R console: 
+
+```R
+devtools::install_github("chutter/PhyloCap", upgrade = "never", dependencies = FALSE)
+```
+
+The update = "never" flag ensures that packages already installed via the anaconda environment are not changed, which will often break things. Additionally, dependencies = FALSE is set for the same reason. 
+
+
+2) Devtools should finish and say the package loaded properly with no errors. Load the package in your R script with:
+
+```R
+library(PhyloCap)
+```
+
+And installation should be done! All the functions for PhyloCap should be ready to go! It is recommended to keep the install line above in your R script as the package is frequently updated for bugs and other features. 
 
 
 # Manual installation of prerequisites 
