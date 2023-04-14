@@ -164,3 +164,7 @@ Issue 2. You want to permanently change your environment folder so you don't hav
 envs_dirs:
   - $WORK/conda/envs
 ```
+
+Issue 3. An error message upon activating the environment. Something like "Error in dyn.load(file, DLLpath = DLLpath, ...)" or "Calls: loadNamespace ... namespaceImport -> loadNamespace -> library.dynam -> dyn.load". or "  libicui18n.so.58: cannot open shared object file: No such file or directory".
+
+To fix this, usually deleting your conda installation, environments, and packages and reinstalling fixes it. When trying to install things through trial and error, this will happen where files delete each other and/or go missing. 
