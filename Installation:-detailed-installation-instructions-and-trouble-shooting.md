@@ -19,7 +19,7 @@ bash Miniconda3-pyXX_XXX-Linux-x86_64.sh
 
 PhyloProcessR uses several R packages and other outside programs for certain functions. 
 
-1. R packages (R version 4.2.2 tested)
+1. R packages (R version 4.2.2)
 - From CRAN: devtools, ape, stringr, data.table, seqinr, foreach, doparallel, rdrop2, biomartr
 - From BioConductor: rsamtools, genomicranges, biostrings
 
@@ -27,7 +27,7 @@ PhyloProcessR uses several R packages and other outside programs for certain fun
 - fastp: adaptor trimming and paired-end read merging
 - ORNA: read normalization
 - bwa: read mapping
-- hisat2: alternative mapper
+- hisat2: read mapping
 - spades: assembly
 - BLAST: matching assembled contigs to targets, other utilities
 - mafft: creating alignments
