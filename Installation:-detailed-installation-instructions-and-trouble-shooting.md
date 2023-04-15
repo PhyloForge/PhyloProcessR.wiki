@@ -121,7 +121,6 @@ conda install -c conda-forge r-essentials r-devtools r-ape r-stringr r-data.tabl
 
 conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
 
-
 ```
 
 PhyloProcessR should be ready to go, see the main tutorial to continue! 
