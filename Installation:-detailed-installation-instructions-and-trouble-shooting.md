@@ -129,7 +129,7 @@ PhyloProcessR should be ready to go, see the main tutorial to continue!
 
 # Troubleshooting 
 
-Issue 1. You are on a cluster and anaconda is throwing errors regarding write permissions (the "NotWriteableError"). 
+Issue 1. On a cluster anaconda is throwing errors regarding write permissions (the "NotWriteableError"). 
 
 Here’s the fix:
 
