@@ -1,17 +1,17 @@
-Welcome to the PhyloCap wiki!
+Welcome to the PhyloProcessR wiki!
 
-Here you will find the Wiki Tutorials for using PhyloCap
+Here you will find the Wiki Tutorials for using PhyloProcessR
 
-# PhyloCap pipeline tutorials 
+# PhyloProcessR pipeline tutorials 
 
-[Installation: detailed installation instructions and trouble-shooting ](https://github.com/chutter/PhyloCap/wiki/Installation:-detailed-installation-instructions-and-trouble-shooting)
+[Installation: detailed installation instructions and trouble-shooting ](https://github.com/chutter/PhyloProcessR/wiki/Installation:-detailed-installation-instructions-and-trouble-shooting)
 
-[Tutorial 1: PhyloCap configuration](https://github.com/chutter/PhyloCap/wiki/Tutorial-1:-PhyloCap-configuration)
+[Tutorial 1: PhyloProcessR configuration](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-1:-PhyloProcessR-configuration)
 
-[Tutorial 2: PhyloCap pipeline workflows](https://github.com/chutter/PhyloCap/wiki/Tutorial-2:-PhyloCap-pipeline-workflows)
+[Tutorial 2: PhyloProcessR pipeline workflows](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-2:-PhyloProcessR-pipeline-workflows)
 
-[Tutorial 3: Advanced function use](https://github.com/chutter/PhyloCap/wiki/Tutorial-3:-Advanced-function-use)
+[Tutorial 3: Advanced function use](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-3:-Advanced-function-use)
 
-[Tutorial 4: Assess sequence capture results](https://github.com/chutter/PhyloCap/wiki/Tutorial-4:-Assess-results)
+[Tutorial 4: Assess sequence capture results](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-4:-Assess-results)
 
-[Tutorial 5: Combine legacy genbank data with sequence capture](https://github.com/chutter/PhyloCap/wiki/Tutorial-5:-Legacy-Integration)
+[Tutorial 5: Combine legacy genbank data with sequence capture](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-5:-Legacy-Integration)
