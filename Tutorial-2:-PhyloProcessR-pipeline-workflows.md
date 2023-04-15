@@ -6,17 +6,17 @@ Functions are included to automatically download raw read files stored on Dropbo
 
 1) The first item needed is a generated Dropbox token file that should be kept on the file system you wish to download the raw reads. The code for this in R (outside any PhyloProcessR workflows) is: 
 
-'''r
+```R
 
 library(rdrop2)
 token <- drop_auth()
 saveRDS(token, file = "token.rds")
 
-'''
+```
 
 2) Next, in configuration file for workflow-1 (workflow-1_configuration-file.R), edit the following section to set up dropbox download:
 
-'''r
+```R
 # For downloading reads from dropbox
 #########################
 #TRUE to download files from personal dropbox folder using token and read path 
@@ -30,7 +30,7 @@ dropbox.token = "/Local/Path/to/token.rds"
 
 3) Last, the "file_rename.csv" file (explained in more detail later in this tutorial), the "File" column should correspond to the filenames in your dropbox.directory. The reads can be in sub-directories as that dropbox folder is recursively searched for the files in the "File" column. 
 
-```r
+```R
 
 #Raw read locations
 #########################
