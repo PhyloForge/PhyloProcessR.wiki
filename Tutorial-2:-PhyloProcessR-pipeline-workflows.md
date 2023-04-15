@@ -14,7 +14,7 @@ saveRDS(token, file = "token.rds")
 
 ```
 
-2) Next, in configuration file for workflow-1 (workflow-1_configuration-file.R), edit the following section to set up dropbox download:
+2) Next, in configuration file for workflow-1 "workflow-1_configuration-file.R", edit the following section to set up dropbox download:
 
 ```R
 # For downloading reads from dropbox
