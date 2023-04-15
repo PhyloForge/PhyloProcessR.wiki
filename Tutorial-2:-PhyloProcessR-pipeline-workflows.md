@@ -1,4 +1,4 @@
-After PhyloCap and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions), called "workflows", or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
+After PhyloProcessR and its dependencies are install, you can either use one of R scripts set up with the functions pre-filled (and SnakeMake in the future to manage job submissions), called "workflows", or create your own pipeline by selecting different combinations of functions (see Tutorial 3 for the advances usage). 
 
 # Data pre-check and setup
 
@@ -13,7 +13,7 @@ After PhyloCap and its dependencies are install, you can either use one of R scr
       └── decontamination_database.csv
 ```
 
-2) Some things that should be done before running the workflows is making sure your files downloaded properly and completely from the sequencing center. This should be done quickly to ensure the center still has your data in case something goes wrong in the file transfer. PhyloCap provides two functions for this check: checkMD5() and checkFileSize(). 
+2) Some things that should be done before running the workflows is making sure your files downloaded properly and completely from the sequencing center. This should be done quickly to ensure the center still has your data in case something goes wrong in the file transfer. PhyloProcessR provides two functions for this check: checkMD5() and checkFileSize(). 
 
 First, checkMD5() will compare the MD5 hash sequence (a unique sequence of characters your file will have) provided by the sequencing center (most should do this) with the actual hash sequence calculated from the file. The function here will use the "md5" program that included with all Unix-based operating systems, and if not it can be installed separately for any OS. To run the function: 
 
@@ -62,11 +62,11 @@ Once both of these look good, Workflow 1 is ready to begin!
 
 # Workflow 1: raw read preprocessing
 
-1) Once everything is ready, you can run the pipeline with the command line "Rscript" function after activating the PhyloCap anaconda environment, which is especially necessary for cluster environments that lack a GUI. This command can be placed in a job script along with the PhyloCap anaconda environment activation. 
+1) Once everything is ready, you can run the pipeline with the command line "Rscript" function after activating the PhyloProcessR anaconda environment, which is especially necessary for cluster environments that lack a GUI. This command can be placed in a job script along with the PhyloProcessR anaconda environment activation. 
 
 ```bash
 
-conda activate PhyloCap
+conda activate PhyloProcessR
 
 Rscript workflow-1_preprocess.R
 ```
@@ -75,7 +75,7 @@ Alternatively, you can open "workflow-1_preprocess.R" and the subsequent workflo
 
 2) The results you should expect are as follows: 
 
-If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, PhyloCap will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. If this is not provided, then your samples will be named after your file names, which may not look pretty. This, however, can be changed later with manual rename functions from PhyloCap. The following will be generated in the first step of workflow-1: 
+If "organize.reads" is set to TRUE in the configuration file, and the file_rename.csv file is provided, PhyloProcessR will create the "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. If this is not provided, then your samples will be named after your file names, which may not look pretty. This, however, can be changed later with manual rename functions from PhyloProcessR. The following will be generated in the first step of workflow-1: 
 
 ```
      /Project_Name
@@ -95,7 +95,7 @@ If "organize.reads" is set to TRUE in the configuration file, and the file_renam
       └── decontamination_database.csv
 ```
 
-Next, if the decontamination function is used, PhyloCap will download the relevant contaminations to the "contaminant-references" folder in the main directory. 
+Next, if the decontamination function is used, PhyloProcessR will download the relevant contaminations to the "contaminant-references" folder in the main directory. 
 
 ```
      /Project_Name
@@ -108,7 +108,7 @@ Next, if the decontamination function is used, PhyloCap will download the releva
       └── decontamination_database.csv
 ```
 
-After the reads are organized and decontamination genomes are downloaded, PhyloCap will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
+After the reads are organized and decontamination genomes are downloaded, PhyloProcessR will create additional analysis folders in "processed-reads" directory that contain the reads from different processing steps, where which sets of reads that are saved can be selected in the configuration file. 
 
 ```
      /Project_Name
@@ -130,7 +130,7 @@ Double-check to see that there are reads in pe-merged-reads, which means the pre
 
 # Workflow 2: Assembly
 
-After assembly, PhyloCap will create a "data-analysis" directory that contains the draft assemblies. The "data-analysis" folder will be the main products of the pipeline that include the raw assembled contigs ("draft-assemblies"), consensus assemblies ("consensus-assemblies"), iupac SNP called assembled ("iupac-assemblies") and haplocontig assemblies ("haplo-assemblies"). 
+After assembly, PhyloProcessR will create a "data-analysis" directory that contains the draft assemblies. The "data-analysis" folder will be the main products of the pipeline that include the raw assembled contigs ("draft-assemblies"), consensus assemblies ("consensus-assemblies"), iupac SNP called assembled ("iupac-assemblies") and haplocontig assemblies ("haplo-assemblies"). 
 
 
 ```
@@ -150,7 +150,7 @@ After assembly, PhyloCap will create a "data-analysis" directory that contains t
       └── configuration-file.txt
 ```
 
-The final steps of the pipeline will match your sequence capture targets to your chosen directory of assembled contigs. With the matched targets, PhyloCap will align and trim alignments of the targets and finally run gene trees. The directory structure should have the following:
+The final steps of the pipeline will match your sequence capture targets to your chosen directory of assembled contigs. With the matched targets, PhyloProcessR will align and trim alignments of the targets and finally run gene trees. The directory structure should have the following:
 
 
 ```
@@ -171,4 +171,4 @@ The final steps of the pipeline will match your sequence capture targets to your
 
 # Workflow 3: Variant calling
 
-After assembly, PhyloCap will create a "data-analysis" directory that contains the draft assemblies. Variants will be called directly on these assemblies. 
+After assembly, PhyloProcessR will create a "data-analysis" directory that contains the draft assemblies. Variants will be called directly on these assemblies. 
