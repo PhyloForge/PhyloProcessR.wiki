@@ -1,11 +1,11 @@
 
-This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. PhyloCap can be run either as a continuous pipeline that executes each R function and automatically allocates resources and generates job scripts from the command line. Alternatively, the functions can be run on their own in a normal R environment if you would like to construct your own pipeline or if only a few functions are needed. 
+This tutorial will guide you through the processing of your raw data into assembled contigs for each of your samples. PhyloProcessR can be run either as a continuous pipeline that executes each R function and automatically allocates resources and generates job scripts from the command line. Alternatively, the functions can be run on their own in a normal R environment if you would like to construct your own pipeline or if only a few functions are needed. 
 
 ## Configuration Files
 
-The PhyloCap pipeline is separated into "workflows", which are distinct pipelines to accomplish bioinformatic tasks across a whole set of samples. The set of workflows include: 1) a raw read preprocessing step to ready the reads for de novo assembly; 2) an assembly step, which assembles the reads using the program Spades and optionally tries to recover and assemble missing target markers; 3) A variant calling step to refine assemblies and provide SNP data for other types of analyses; 4) an alignment workflow that aligns target markers and trims them, making them ready for phylogenetic analyses. There are also a couple phylogenetic workflows, such as 1) generating gene trees from target markers in different configurations (genes, exons, introns, etc) to be used for species tree analyses. 
+The PhyloProcessR pipeline is separated into "workflows", which are distinct pipelines to accomplish bioinformatic tasks across a whole set of samples. The set of workflows include: 1) a raw read preprocessing step to ready the reads for de novo assembly; 2) an assembly step, which assembles the reads using the program Spades and optionally tries to recover and assemble missing target markers; 3) A variant calling step to refine assemblies and provide SNP data for other types of analyses; 4) an alignment workflow that aligns target markers and trims them, making them ready for phylogenetic analyses. There are also a couple phylogenetic workflows, such as 1) generating gene trees from target markers in different configurations (genes, exons, introns, etc) to be used for species tree analyses. 
 
-The configuration file is quite simple for PhyloCap to function properly and a separate configuration file is needed for each workflow, where the parameters can be modified and customized to run the entire pipeline in a single command. An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
+The configuration file is quite simple for PhyloProcessR to function properly and a separate configuration file is needed for each workflow, where the parameters can be modified and customized to run the entire pipeline in a single command. An example file is included in the setup-configuration_files from the main branch ("configuration-file.R") with the default settings already applied and should work well as-is in most cases. Otherwise, other preferences can be modified to your projects specifications. 
 
 The most important parameters to set in the configuration file are the files paths and directories in the first block. 
 
@@ -35,7 +35,7 @@ processed.reads = "processed-reads"
 
 ## Create renaming file 
 
-Often the case with multiplexed samples in sequence capture projects, you will find that the names of the reads often are not the desired final names for the sample. PhyloCap offers a function to rename and organize all your samples given a spreadsheet of the file name and desired sample name. To create the renaming file, a .csv file is needed with only two columns: "File" and "Sample". An example is included in the setup-configuration_files folder in the main branch ("file_rename.csv"). 
+Often the case with multiplexed samples in sequence capture projects, you will find that the names of the reads often are not the desired final names for the sample. PhyloProcessR offers a function to rename and organize all your samples given a spreadsheet of the file name and desired sample name. To create the renaming file, a .csv file is needed with only two columns: "File" and "Sample". An example is included in the setup-configuration_files folder in the main branch ("file_rename.csv"). 
 
 The "File" column: the unique string that is part of the file name for the two read pairs, while excluding read and lane information. Example:
 
@@ -78,7 +78,7 @@ Each Lane or set of reads pairs are processed separately for the entire pipeline
 
 ## Create decontamination file 
 
-If used, the decontamination function will remove any read pairs that match to a database of possible contaminants from bacteria, parasites, human, and other common organisms found at sequencing facilities. A spreadsheet of reference genomes is provided "decontamination-genomes.csv" in the "setup-configuration_files" folder, and can be edited by including the organism and the GenBank accession number. PhyloCap will automatically download these genomes from GenBank and create a reference directory for them. 
+If used, the decontamination function will remove any read pairs that match to a database of possible contaminants from bacteria, parasites, human, and other common organisms found at sequencing facilities. A spreadsheet of reference genomes is provided "decontamination-genomes.csv" in the "setup-configuration_files" folder, and can be edited by including the organism and the GenBank accession number. PhyloProcessR will automatically download these genomes from GenBank and create a reference directory for them. 
 
 
 ## Directory structure
