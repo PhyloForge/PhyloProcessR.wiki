@@ -117,7 +117,7 @@ conda install -c bioconda spades=3.15.5
 
 conda install -c bioconda -c conda-forge -c defaults samtools=1.17
 
-conda install -c conda-forge r-base r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
+conda install -c conda-forge r-essentials r-devtools r-ape r-stringr r-data.table r-seqinr r-foreach r-doparallel r-rdrop2 r-biomartr
 
 conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioconductor-biostrings fastp spades mafft bwa gatk4=4.4.0.0 trimal iqtree blast hisat2 orna
 
