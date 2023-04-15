@@ -99,14 +99,6 @@ conda create -n PhyloProcessR
 conda activate PhyloProcessR
 ```
 
-Or to create a new blank environment in a specific location
-
-```bash
-conda env create -p /PLACE/YOUR/DIRECTORY/HERE/PhyloProcessR
-
-conda activate /PLACE/YOUR/DIRECTORY/HERE/PhyloProcessR
-```
-
 
 2. Next, you should configure anaconda by adding and ordering channels as follows:
 
@@ -141,7 +133,7 @@ Issue 1. You are on a cluster and anaconda is throwing errors regarding write pe
 
 Here’s the fix:
 
-1. Log into your cluster 
+1. Log into cluster 
 2. module load anaconda (don’t install PhyloProcessR yet) or install new anaconda in home directory (depends on what your cluster prefers)
 3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
 4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go:
@@ -153,17 +145,18 @@ pkgs_dirs:
 
 Where $WORK is any directory you have write permissions for. It is best to use a permanent location that doesn't erase files and also doesn't have number of file limits, as anaconda (even Miniconda) generates many many files. The "NonWriteableError" error occurs because anaconda is trying to write somewhere else that has restricted access requiring sudo, which is not allowed on research HPC clusters.
 
-Issue 2. You want to permanently change your environment folder so you don't have to manually type the path in every time you activate the environment. 
 
-1. Log into your cluster 
-2. module load anaconda (don’t install PhyloProcessR yet) or install new anaconda in home directory (depends on what your cluster prefers)
-3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
-4. Copy and paste these 2 lines into the file, which will specify a new location for environments to go:
+Issue 2. An error about writing the environment to an unwritable location. The solution is to permanently change the environment directory location to a new directory. 
+
+1. Log into cluster 
+2. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files). If it doesn't exist it will be created. It could be in other locations, but it is usually user specific in one of your user directories. 
+3. Copy and paste these 2 lines into the file, which will specify a new location for environments to go:
 
 ```
 envs_dirs:
   - $WORK/conda/envs
 ```
+
 
 Issue 3. An error message upon activating the environment. Something like "Error in dyn.load(file, DLLpath = DLLpath, ...)" or "Calls: loadNamespace ... namespaceImport -> loadNamespace -> library.dynam -> dyn.load". or "  libicui18n.so.58: cannot open shared object file: No such file or directory".
 
