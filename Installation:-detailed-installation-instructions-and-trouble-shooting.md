@@ -1,6 +1,6 @@
 # Step 1. Installation of Miniconda
 
-Miniconda is recommended for PhyloCap as it is a smaller version of anaconda that takes up less space and uses fewer files. This is especially important for clusters that have a limit on the number of files. 
+Miniconda is recommended for PhyloProcessR as it is a smaller version of anaconda that takes up less space and uses fewer files. This is especially important for clusters that have a limit on the number of files. 
 
 First, you will need to go here and download the installation file. 
 
@@ -17,7 +17,7 @@ bash Miniconda3-pyXX_XXX-Linux-x86_64.sh
 
 # Step 2. Installation of prerequisites 
 
-PhyloCap uses several R packages and other outside programs for certain functions. 
+PhyloProcessR uses several R packages and other outside programs for certain functions. 
 
 1. R packages (R version 4.2.2 tested)
 - From CRAN: devtools, ape, stringr, data.table, seqinr, foreach, doparallel, rdrop2, biomartr
@@ -39,19 +39,19 @@ PhyloCap uses several R packages and other outside programs for certain function
 To begin, you will want to clone this repository to your computer to obtain the setup files. Or alternatively go to the green "Code" button in top right of this repository and select "download ZIP".
 
 ```bash
-git clone https://github.com/chutter/PhyloCap.git
+git clone https://github.com/chutter/PhyloProcessR.git
 ```
 
-Second, change your working directory in the terminal to the downloaded repository. The key file here is the "PhyloCap.yml" anaconda environment file, which must be present in the working directory being used. 
+Second, change your working directory in the terminal to the downloaded repository. The key file here is the "environment.yml" anaconda environment file, which must be present in the working directory being used. 
 
 ```bash
-cd /PhyloCap/setup-configuration_files/
+cd /PhyloProcessR/setup-configuration_files/
 ```
 
-The R packages and outside programs can be installed manually (see next section) or more easily through the anaconda environment file provided (version numbers are provided in environment file if manual installation is desired). To install with the environment file, the easiest and quickest way is to first install the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended. Once installed, you can create a new environment for PhyloCap by: 
+The R packages and outside programs can be installed manually (see next section) or more easily through the anaconda environment file provided (version numbers are provided in environment file if manual installation is desired). To install with the environment file, the easiest and quickest way is to first install the Anaconda package manager. Anaconda can be downloaded and installed for different operating systems from https://anaconda.org. Miniconda is recommended. Once installed, you can create a new environment for PhyloProcessR by: 
 
 ```bash
-conda env create -f environment.yml -n PhyloCap
+conda env create -f environment.yml -n PhyloProcessR
 ```
 
 **** WARNING: It is possible that the environment file may fail, however, it has been tested on Linux and MacOS on April 3 2023 and installed fine. For MacOS, you must use the X84 (not M1) version of anaconda as most packages are not available for M1 but can be emulated through X84. Occasionally things break and there are manual installation methods in the Wiki (the first tutorial). 
@@ -61,18 +61,18 @@ And finally, the cloned GitHub directory may be deleted after installing the pre
 To use the environment, it must first be activated in your current terminal session or placed in your cluster job script. 
 
 ```bash
-conda activate PhyloCap
+conda activate PhyloProcessR
 ```
 
 
 # Step 3: Installation of R package
 
-The main functions of PhyloCap are contained in an R package that has been tested on R version 4.2.2 and use the listed programs above along with custom scripts. To install PhyloCap from GitHub, you can use the R package devtools included in the environment above. When running in a cluster environment, the code for installation here should be included at the top of your R script with your selected PhyloCap functions. Here are step-by-step instructions for installation:
+The main functions of PhyloProcessR are contained in an R package that has been tested on R version 4.2.2 and use the listed programs above along with custom scripts. To install PhyloProcessR from GitHub, you can use the R package devtools included in the environment above. When running in a cluster environment, the code for installation here should be included at the top of your R script with your selected PhyloProcessR functions. Here are step-by-step instructions for installation:
 
-1) Install PhyloCap by typing in your R console: 
+1) Install PhyloProcessR by typing in your R console: 
 
 ```R
-devtools::install_github("chutter/PhyloCap", upgrade = "never", dependencies = FALSE)
+devtools::install_github("chutter/PhyloProcessR", upgrade = "never", dependencies = FALSE)
 ```
 
 The update = "never" flag ensures that packages already installed via the anaconda environment are not changed, which will often break things. Additionally, dependencies = FALSE is set for the same reason. 
@@ -81,10 +81,10 @@ The update = "never" flag ensures that packages already installed via the anacon
 2) Devtools should finish and say the package loaded properly with no errors. Load the package in your R script with:
 
 ```R
-library(PhyloCap)
+library(PhyloProcessR)
 ```
 
-And installation should be done! All the functions for PhyloCap should be ready to go! It is recommended to keep the install line above in your R script as the package is frequently updated for bugs and other features. 
+And installation should be done! All the functions for PhyloProcessR should be ready to go! It is recommended to keep the install line above in your R script as the package is frequently updated for bugs and other features. 
 
 
 # Manual installation of prerequisites 
@@ -94,17 +94,17 @@ The R packages and outside programs can be installed manually via anaconda or ev
 1. Create new environment:
 
 ```bash
-conda create -n PhyloCap
+conda create -n PhyloProcessR
 
-conda activate PhyloCap
+conda activate PhyloProcessR
 ```
 
 Or to create a new blank environment in a specific location
 
 ```bash
-conda env create -p /PLACE/YOUR/DIRECTORY/HERE/PhyloCap
+conda env create -p /PLACE/YOUR/DIRECTORY/HERE/PhyloProcessR
 
-conda activate /PLACE/YOUR/DIRECTORY/HERE/PhyloCap
+conda activate /PLACE/YOUR/DIRECTORY/HERE/PhyloProcessR
 ```
 
 
@@ -132,7 +132,7 @@ conda install -c bioconda bioconductor-rsamtools bioconductor-genomicranges bioc
 
 ```
 
-PhyloCap should be ready to go, see the main tutorial to continue! 
+PhyloProcessR should be ready to go, see the main tutorial to continue! 
 
 
 # Troubleshooting 
@@ -142,7 +142,7 @@ Issue 1. You are on a cluster and anaconda is throwing errors regarding write pe
 Here’s the fix:
 
 1. Log into your cluster 
-2. module load anaconda (don’t install PhyloCap yet) or install new anaconda in home directory (depends on what your cluster prefers)
+2. module load anaconda (don’t install PhyloProcessR yet) or install new anaconda in home directory (depends on what your cluster prefers)
 3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
 4. Copy and paste these 2 lines into the file, which will specify a new location for packages to go:
 
@@ -156,7 +156,7 @@ Where $WORK is any directory you have write permissions for. It is best to use a
 Issue 2. You want to permanently change your environment folder so you don't have to manually type the path in every time you activate the environment. 
 
 1. Log into your cluster 
-2. module load anaconda (don’t install PhyloCap yet) or install new anaconda in home directory (depends on what your cluster prefers)
+2. module load anaconda (don’t install PhyloProcessR yet) or install new anaconda in home directory (depends on what your cluster prefers)
 3. nano into the “.condarc" file, which is usually an invisible file in your home directory (typing nano <period> and hitting tab usually brings up all the temp files).  It could be in other locations, but its usually user specific in one of your dirrectories. 
 4. Copy and paste these 2 lines into the file, which will specify a new location for environments to go:
 
