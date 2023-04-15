@@ -161,3 +161,12 @@ envs_dirs:
 Issue 3. An error message upon activating the environment. Something like "Error in dyn.load(file, DLLpath = DLLpath, ...)" or "Calls: loadNamespace ... namespaceImport -> loadNamespace -> library.dynam -> dyn.load". or "  libicui18n.so.58: cannot open shared object file: No such file or directory".
 
 To fix this, usually deleting the conda installation, environments, and packages and reinstalling fixes it. When trying to install things through trial and error, this will happen where files delete each other and/or go missing. 
+
+
+Issue 4. Even with manual installation, there are errors and the packages will not install. In this situation, the anaconda package "mamba" can be installed, which can more easily install a set of packages when there are conflicts. Mamba loosens some of the strict anaconda requirements for package dependencies. 
+
+```
+conda install -c conda-forge mamba
+```
+
+Next, replace "conda" with "mamba" whenever running "conda install" such that it becomes "mamba install". 
