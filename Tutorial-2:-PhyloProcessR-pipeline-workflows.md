@@ -216,3 +216,126 @@ The final steps of the pipeline will match your sequence capture targets to your
 After assembly, PhyloProcessR will create a "data-analysis" directory that contains the draft assemblies. Variants will be called directly on these assemblies. 
 
 (... rest coming soon)
+
+
+---
+
+# Workflow 4 & 5: Alignment and Trimming
+
+Workflows 4 and 5 take assembled contigs and produce trimmed, analysis-ready alignments. Workflow 4 handles target matching and initial alignment; Workflow 5 handles trimming, gene concatenation, and optional dataset configurations.
+
+## Workflow 5 output directories
+
+The primary output of Workflow 5 is in `data-analysis/alignments/`. Depending on your configuration, the following directories may be created:
+
+| Directory | Contents |
+|---|---|
+| `untrimmed_all-markers` | Raw per-locus alignments (output of Workflow 4) |
+| `untrimmed_genes` | Exons concatenated by gene |
+| `untrimmed_all-unlinked` | Full unlinked dataset: concatenated genes + single-exon loci |
+| `trimmed_all-unlinked` | Trimmed version of `untrimmed_all-unlinked` — main analysis input |
+| `untrimmed_no-flanks` | Alignments trimmed to target region only (if `trim.to.targets = TRUE`) |
+| `untrimmed_only-flanks` | Flanking intronic regions only (if `trim.to.flanks = TRUE`) |
+
+## Including novel markers (Workflow X4 output)
+
+If you have run Workflow X4 to discover novel shared loci (see below), set `include.novel.markers = TRUE` in the Workflow 5 configuration file. This causes `gatherUnlinked` and `superTrimmer` to include the `untrimmed_novel-markers` directory alongside the standard capture alignments, so novel loci are trimmed and included in the final dataset in one step.
+
+```r
+include.novel.markers = TRUE
+```
+
+No other changes to Workflow 5 are needed; the novel markers are combined internally into a temporary `untrimmed_all-plus-novel` directory before gathering.
+
+---
+
+# Workflow X3: Legacy Data Integration
+
+Workflow X3 integrates Sanger sequencing or GenBank legacy alignments into your sequence-capture dataset to increase taxon sampling. It runs independently of Workflows 1–5 and can be inserted at any point after alignments are available.
+
+**Full documentation:** [Tutorial 4: Legacy Data Integration](https://github.com/chutter/PhyloProcessR/wiki/Tutorial-4:-Legacy-Integration)
+
+## Summary of steps
+
+| Step | Function | Description |
+|---|---|---|
+| 0 (optional) | `convertNexusPartitions` | Split a concatenated NEXUS matrix into per-locus phylip files |
+| 1 | `integrateLegacy` | BLAST-match legacy loci, add via MAFFT, merge same-sample sequences |
+| 2 (optional) | `concatenateGenes` + `gatherUnlinked` | Concatenate exons and assemble unlinked dataset |
+| 3 (optional) | `superTrimmer` | Trim the integrated dataset |
+
+## Output
+
+All output is written to `data-analysis/legacy-integration/`:
+
+```
+/data-analysis/legacy-integration/
+├── /untrimmed_legacy-only         ← integrated loci only
+├── /untrimmed_legacy-all          ← full dataset (all capture + integrated)
+├── /untrimmed_legacy-genes        ← concatenated genes (optional)
+├── /untrimmed_legacy-unlinked     ← unlinked dataset (optional)
+├── /trimmed_legacy-unlinked       ← trimmed final dataset (optional)
+└── untrimmed_legacy-integration_summary.txt
+```
+
+The integration summary log reports, for every taxon in the output dataset, how many nuclear capture loci, legacy nuclear loci, and legacy mitochondrial loci they are present in, along with total informative base pairs and percentage of loci covered.
+
+---
+
+# Workflow X4: Novel Loci Discovery
+
+Workflow X4 discovers genomic regions that are consistently captured across multiple samples but are not part of the original probe set — for example, off-target enrichment of nearby loci or flanking regions. These novel loci can then be added to the standard capture dataset via Workflow 5's `include.novel.markers` option.
+
+## How it works
+
+1. **Build known-loci reference** — consensus sequences are generated from the `untrimmed_all-markers` alignments to represent all currently targeted loci.
+
+2. **Identify unmapped reads** — for each sample, decontaminated reads are mapped to the known-loci reference using HISAT2. Reads that do not map (`-f 12` flag) are retained as the "novel" read pool.
+
+3. **Map unmapped reads to genome** — the novel reads are mapped to a reference genome. Regions with consistent coverage across multiple samples are candidate novel loci.
+
+4. **Find shared regions** — `discoverSharedRegions` uses bedtools to identify genomic intervals covered in at least `min.samples` samples at `min.coverage`× depth. Nearby intervals within `max.merge.distance` bp are merged. Regions shorter than `min.region.length` bp are discarded.
+
+5. **Assemble contigs** — `assembleSharedRegions` extracts the reads mapped to each candidate region per sample and assembles them with SPAdes. Contigs are named `region_contig_N`.
+
+6. **Filter, annotate, and align** — contigs pass through the standard `filterHeterozygosity` → `annotateTargets` → `alignTargets` pipeline, producing `untrimmed_novel-markers` alignments ready for inclusion in Workflow 5.
+
+## Output directories
+
+| Step | Directory | Contents |
+|---|---|---|
+| 1 | `data-analysis/8_genome-contigs` | Per-sample SPAdes assemblies for novel regions |
+| 2 | `data-analysis/10_genome-filtered` | Heterozygosity-filtered contigs |
+| 3 | `data-analysis/11_genome-annotated` | Annotated contigs matched to novel regions |
+| 4 | `data-analysis/alignments/untrimmed_novel-markers` | Final per-locus alignments |
+
+## Key configuration parameters
+
+```r
+# Reference genome FASTA for mapping unmapped reads
+genome.file = "/PATH/TO/reference_genome.fa"
+
+# Minimum number of samples that must cover a region to keep it
+min.samples = 4
+
+# Minimum per-base coverage depth to count a sample as covering a region
+min.coverage = 5
+
+# Minimum region length in bp to retain as a candidate locus
+min.region.length = 200
+
+# Regions within this distance (bp) are merged into one
+max.merge.distance = 500
+
+# Minimum mapping quality (filters repetitive/low-quality mappings)
+min.mapping.quality = 20
+
+# Minimum reads to attempt SPAdes assembly for a region in a sample
+min.reads.assemble = 5
+
+# SPAdes k-mer values
+spades.kmer.values = c(33, 55, 77, 99, 127)
+```
+
+After running Workflow X4, set `include.novel.markers = TRUE` in the Workflow 5 configuration file to incorporate the novel loci into your trimmed analysis dataset.
+
