@@ -88,7 +88,7 @@ If no nuclear hit is found and `include.mitochondrial = TRUE`, a second BLAST se
 
 Because legacy datasets often use different voucher IDs or formatting conventions from sequence-capture datasets, three matching strategies are available for deciding which sequences to merge:
 
-| Mode | Merges identical names? | Merges same species? | Handles `-` vs `_`? | Pre-selects one legacy seq per species? | Unmatched legacy sequences |
+| Mode | Merges identical names? | Merges same species? | Handles `-` vs `_` vs no separator? | Pre-selects one legacy seq per species? | Unmatched legacy sequences |
 |---|:---:|:---:|:---:|:---:|---|
 | `"exact"` | ✅ | ❌ | ❌ | ❌ | Added as separate rows |
 | `"fuzzy"` | ✅ | ❌ | ✅ | ❌ | Added as separate rows |
@@ -96,13 +96,13 @@ Because legacy datasets often use different voucher IDs or formatting convention
 
 **`"exact"`** — sequence names must be character-for-character identical for two sequences to be merged. All legacy sequences are added to the alignment by MAFFT; those whose name exactly matches a capture sequence are subsequently merged column-by-column (non-gap characters preferred). This is the safest option when both datasets use the same sample naming scheme.
 
-**`"fuzzy"`** — before comparing names, hyphens, dots, and spaces are converted to underscores and all characters are lowercased. This handles common formatting inconsistencies such as `MZUTI-2436` (capture) vs `MZUTI_2436` (legacy). Sequences whose normalised names match are merged; the merged sequence retains the original capture alignment name. All legacy sequences whose normalised names do not match any capture sequence are added as separate rows with their original names preserved. This is the recommended option when datasets share the same voucher IDs but with minor formatting differences.
+**`"fuzzy"`** — before comparing names, all separators (hyphens, underscores, dots, and spaces) are stripped entirely and all characters are lowercased. This means `MZUTI-2436`, `MZUTI_2436`, and `MZUTI2436` all normalise to `mzuti2436` and are treated as the same sample. Sequences whose normalised names match are merged; the merged sequence retains the original capture alignment name. All legacy sequences whose normalised names do not match any capture sequence are added as separate rows with their original names preserved. This is the recommended option when datasets share the same voucher IDs but with minor formatting differences (different separator characters, or a separator present in one dataset but absent in the other).
 
 **`"species"`** — strips the trailing specimen/voucher ID (the last underscore-delimited field) before matching, so that e.g. `Centrolene_bacatum_MZUTI-2436` (capture) and `Centrolene_bacatum_KU12345` (legacy) are treated as the same taxon and merged into a single sequence named `Centrolene_bacatum`. When the legacy alignment contains multiple sequences for the same species, one representative is pre-selected before alignment: the sequence whose full name (including voucher) already appears in the capture alignment is preferred; otherwise the sequence with the most informative (non-gap, non-missing) bases is chosen. This is the recommended option when datasets cover the same species but with entirely different voucher IDs.
 
 > **Which mode should I use?**
 > - Same voucher IDs in both datasets → `"exact"`
-> - Same voucher IDs but minor formatting differences (hyphen vs underscore) → `"fuzzy"`
+> - Same voucher IDs but minor formatting differences (hyphen vs underscore, or separator present in one dataset but absent in the other) → `"fuzzy"`
 > - Same species, different voucher IDs entirely → `"species"`
 
 ### Merging same-sample sequences (`combine.same.sample`)
@@ -231,7 +231,9 @@ combine.same.sample = TRUE
 
 # Name matching strategy:
 #   "exact"   = names must be identical
-#   "fuzzy"   = normalise hyphens/underscores/case then match
+#   "fuzzy"   = strip all separators (hyphens, underscores, dots, spaces) and
+#               lowercase before matching, so MZUTI-2436, MZUTI_2436, and
+#               MZUTI2436 all match; unmatched legacy seqs added as separate rows
 #   "species" = strip trailing voucher ID, merge to species name
 name.match = "exact"
 
